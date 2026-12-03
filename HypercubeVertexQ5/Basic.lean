@@ -277,6 +277,14 @@ theorem hamming_ball_cap_q5 (Z : Finset (Fin 5 → Bool)) (b : Fin 5 → Bool)
             simp [Z0, Z1, Finset.sum_ite, Finset.sum_const, mul_comm]
   omega
 
+/-- For any subset of coordinates `S ⊆ Fin 5`, exactly `2^(5 - |S|)` vertices of `Q_5` satisfy
+    `∀ c ∈ S, z c = true` (checked directly by kernel `decide` over all `32` subsets `S`). -/
+private theorem q5_fixed_coords_card :
+    ∀ S : Finset (Fin 5),
+      ((Finset.univ : Finset (Fin 5 → Bool)).filter (fun z => ∀ c ∈ S, z c = true)).card
+        = 2 ^ (5 - S.card) := by
+  decide
+
 /-- **Pure-`S_flag` Zero-Covering Inequality on `Q_5`**:
     For any subset `Z ⊆ Q_5`, any subset of coordinates `S ⊆ Fin 5`, and signs `b : Fin 5 → Bool`,
     every element of `Z` not covered by `⋃_{c ∈ S} {z | z c = b c}` satisfies `∀ c ∈ S, z c = !b c`,
@@ -299,26 +307,24 @@ theorem zero_covering_q5 (Z : Finset (Fin 5 → Bool)) (S : Finset (Fin 5)) (b :
     exact ⟨c, hcS, hzZ, hzc⟩
   have hcov_le : cov.card ≤ ∑ c ∈ S, (Z.filter (fun z => z c = b c)).card :=
     le_trans (Finset.card_le_card hcov_sub) Finset.card_biUnion_le
-  -- Bound uncov.card <= 2^(5 - S.card): map each z ∈ uncov to its restriction on Sᶜ
-  let restrict : (Fin 5 → Bool) → ({c : Fin 5 // c ∉ S} → Bool) := fun z ⟨c, _⟩ => z c
-  have hinj : Set.InjOn restrict uncov := by
-    intro z1 hz1 z2 hz2 heq
-    simp only [Finset.mem_coe, uncov, Finset.mem_filter] at hz1 hz2
-    funext c
-    by_cases hc : c ∈ S
-    · have h1 := hz1.2 c hc
-      have h2 := hz2.2 c hc
-      cases hbc : b c <;> cases h1c : z1 c <;> cases h2c : z2 c <;> simp_all
-    · exact congrFun heq ⟨c, hc⟩
+  -- Bound uncov.card <= 2^(5 - S.card) via the coordinate-flip involution `flip z c = xor (z c) (b c)`
+  let flip : (Fin 5 → Bool) → (Fin 5 → Bool) := fun v c => xor (v c) (b c)
+  have hflip_inv : Function.Involutive flip := by
+    intro v; funext c; simp [flip]
+  have hsub_fixed : uncov.image flip ⊆
+      (Finset.univ : Finset (Fin 5 → Bool)).filter (fun z => ∀ c ∈ S, z c = true) := by
+    intro u hu
+    simp only [Finset.mem_image, uncov, Finset.mem_filter, Finset.mem_univ, true_and] at hu ⊢
+    rcases hu with ⟨z, ⟨_, hzne⟩, rfl⟩
+    intro c hc
+    have hne := hzne c hc
+    cases hzc : z c <;> cases hbc : b c <;> simp_all [flip]
   have huncov_le : uncov.card ≤ 2 ^ (5 - S.card) := by
     calc
-      uncov.card = (uncov.image restrict).card := (Finset.card_image_of_injOn hinj).symm
-      _ ≤ Fintype.card ({c : Fin 5 // c ∉ S} → Bool) := Finset.card_le_univ _
-      _ = 2 ^ Fintype.card {c : Fin 5 // c ∉ S} := by
-            rw [Fintype.card_fun, Fintype.card_bool]
-      _ = 2 ^ (5 - S.card) := by
-            congr 1
-            rw [Fintype.card_subtype_compl, Fintype.card_coe, Fintype.card_fin]
+      uncov.card = (uncov.image flip).card := (Finset.card_image_of_injective uncov hflip_inv.injective).symm
+      _ ≤ ((Finset.univ : Finset (Fin 5 → Bool)).filter (fun z => ∀ c ∈ S, z c = true)).card :=
+            Finset.card_le_card hsub_fixed
+      _ = 2 ^ (5 - S.card) := q5_fixed_coords_card S
   omega
 
 /-- Exact `Q_5` Case-2 pairwise `Q_3 → Q_4` envelope reduction algebra:
@@ -348,7 +354,7 @@ theorem pairwise_envelope_reduction_q5 {mf : ℕ} (u : Fin mf → ℚ) :
     rw [Finset.sum_comm]
     apply sum_congr rfl; intro i _
     apply sum_congr rfl; intro j _
-    by_cases h : (i : ℕ) < (j : ℕ) <;> simp [h, add_comm]
+    simp [add_comm]
   have hdouble :
       2 * (∑ i : Fin mf, ∑ j : Fin mf, if (i : ℕ) < (j : ℕ) then (u i + u j) / 80 else 0)
         = ∑ i : Fin mf, ∑ j : Fin mf, if i ≠ j then (u i + u j) / 80 else 0 := by
@@ -375,7 +381,9 @@ theorem pairwise_envelope_reduction_q5 {mf : ℕ} (u : Fin mf → ℚ) :
       simp_rw [← Finset.sum_add_distrib]
       apply sum_congr rfl; intro i _
       apply sum_congr rfl; intro j _
-      by_cases h : i ≠ j <;> simp [h] <;> ring
+      by_cases h : i ≠ j
+      · simp [h]; ring
+      · simp [h]
     have hpart :
         (∑ i : Fin mf, ∑ j : Fin mf, if i ≠ j then u i / 80 else 0)
           = ∑ i : Fin mf, (((mf : ℚ) - 1) * (u i / 80)) := by

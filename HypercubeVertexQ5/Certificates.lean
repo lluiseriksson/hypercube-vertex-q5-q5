@@ -134,11 +134,12 @@ def allCase2Bounds : List ℕ :=
 
 /-- Exact count of valid Zero-Covering + Vertex-Count Coupled Case-2 configurations (`172`),
     and formal proof that ALL `172` satisfy `val ≤ 706,199,175,320 < 706,204,527,360 = λ_0 * L_5 * D`. -/
+set_option maxRecDepth 200000 in
 theorem case2_all_172_configs_verified :
     allCase2Bounds.length = 172
       ∧ allCase2Bounds.all (fun v => Nat.ble v 706199175320) = true
       ∧ (706199175320 : ℕ) < lam0_L5D := by
-  decide
+  decide +kernel
 
 theorem lam0_exact_fraction :
     (lam0_L5D : ℚ) / (L5D_nat : ℚ) = lam0_Q5 ∧ 1 - lam0_Q5 = gamma5_LB := by
