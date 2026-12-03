@@ -1,0 +1,24 @@
+import HypercubeVertexQ5
+
+#print axioms HypercubeVertexQ5.gram_psd
+#print axioms HypercubeVertexQ5.gram_abs_entry_le_diag_max
+#print axioms HypercubeVertexQ5.avg_le_of_pointwise
+#print axioms HypercubeVertexQ5.offdiag_one_step_lower
+#print axioms HypercubeVertexQ5.opposite_pair_vertex_sum
+#print axioms HypercubeVertexQ5.zero_coords_eq_five_sub_weight
+#print axioms HypercubeVertexQ5.q5_weight0_card
+#print axioms HypercubeVertexQ5.q5_weight1_card
+#print axioms HypercubeVertexQ5.hamming_ball_cap_q5
+#print axioms HypercubeVertexQ5.zero_covering_q5
+#print axioms HypercubeVertexQ5.pairwise_envelope_reduction_q5
+#print axioms HypercubeVertexQ5.case2_all_172_configs_verified
+#print axioms HypercubeVertexQ5.lam0_exact_fraction
+#print axioms HypercubeVertexQ5.headline_asymptotic_bounds
+#print axioms HypercubeVertexQ5.finitePiV5UB_antitone
+#print axioms HypercubeVertexQ5.finiteGamma5LB_monotone
+#print axioms HypercubeVertexQ5.finite_q5_beats_one_32
+#print axioms HypercubeVertexQ5.finite_q5_beats_can_6_11
+#print axioms HypercubeVertexQ5.finite_q5_beats_can_7_12
+#print axioms HypercubeVertexQ5.finite_q5_beats_one_14
+#print axioms HypercubeVertexQ5.finite_q5_beats_one_13
+#print axioms HypercubeVertexQ5.finite_q5_beats_two_25
