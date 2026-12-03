@@ -72,7 +72,7 @@ def M_flag_p (mf p : ℕ) : ℤ :=
   | _, _ => 0
 
 def optMax (xs : List ℤ) : Option ℤ :=
-  xs.foldl (fun acc x => match acc with | none => some x | some m => some (max m x)) none
+  xs.foldl (fun acc x => match acc with | none => some x | some m => some (if Int.ble m x then x else m)) none
 
 def P_oo (V : ℕ) : Option ℤ :=
   optMax <| (List.range 10).filterMap fun p1 =>
@@ -133,7 +133,7 @@ def allCase2Bounds : List ℤ :=
     and formal proof that ALL `172` satisfy `val ≤ 706,199,175,320 < 706,204,527,360 = λ_0 * L_5 * D`. -/
 theorem case2_all_172_configs_verified :
     allCase2Bounds.length = 172
-      ∧ allCase2Bounds.all (fun v => v ≤ 706199175320) = true
+      ∧ allCase2Bounds.all (fun v => Int.ble v 706199175320) = true
       ∧ (706199175320 : ℤ) < lam0_L5D := by
   decide
 
@@ -181,7 +181,13 @@ theorem finitePiV5UB_antitone {n1 n2 : ℕ} (h5 : 5 ≤ n1) (hle : n1 ≤ n2) :
           - (4 * (n2 : ℚ) - 6) * (((n1 : ℚ) - 2) * ((n1 : ℚ) - 3))
           = ((n2 : ℚ) - (n1 : ℚ)) * (4 * (n1 : ℚ) * (n2 : ℚ) - 6 * (n1 : ℚ) - 6 * (n2 : ℚ) + 12) := by
       ring
-    nlinarith
+    have hn : (0 : ℚ) ≤ (n2 : ℚ) - (n1 : ℚ) := by linarith
+    have hq : (0 : ℚ) ≤ 4 * (n1 : ℚ) * (n2 : ℚ) - 6 * (n1 : ℚ) - 6 * (n2 : ℚ) + 12 := by
+      have : (0 : ℚ) ≤ ((n1 : ℚ) - 2) * ((n2 : ℚ) - 2) := mul_nonneg (by linarith) (by linarith)
+      nlinarith
+    have hprod : (0 : ℚ) ≤ ((n2 : ℚ) - (n1 : ℚ)) * (4 * (n1 : ℚ) * (n2 : ℚ) - 6 * (n1 : ℚ) - 6 * (n2 : ℚ) + 12) :=
+      mul_nonneg hn hq
+    linarith
   have ht12 : K12_Q5 / ((n2 : ℚ) - 2) ≤ K12_Q5 / ((n1 : ℚ) - 2) :=
     div_le_div_of_nonneg_left hK12 (by linarith) (by linarith)
   have ht23 : K23_Q5 / ((n2 : ℚ) - 3) ≤ K23_Q5 / ((n1 : ℚ) - 3) :=

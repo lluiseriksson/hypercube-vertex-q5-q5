@@ -1,6 +1,10 @@
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Rat.Lemmas
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -233,8 +237,7 @@ theorem hamming_ball_cap_q5 (Z : Finset (Fin 5 → Bool)) (b : Fin 5 → Bool)
         exact ⟨⟨z, hz, rfl⟩, by simp [flip, hzc]⟩
       · rintro ⟨⟨z, hz, rfl⟩, huc⟩
         refine ⟨z, ⟨hz, ?_⟩, rfl⟩
-        simp only [flip, Bool.xor_eq_false_iff] at huc
-        exact huc
+        cases hz_c : z c <;> cases hb_c : b c <;> simp_all [flip]
     rw [← himg, Finset.card_image_of_injective _ hflip_inv.injective]
     exact h7 c
   -- Double count incidences (z ∈ Z', c ∈ Fin 5) with z c = false: LHS >= 5 * 7 = 35
@@ -274,7 +277,7 @@ theorem hamming_ball_cap_q5 (Z : Finset (Fin 5 → Bool)) (b : Fin 5 → Bool)
     by_cases h0 : hweight5 z = 0
     · simp [h0]
     · by_cases h1 : hweight5 z = 1
-      · simp [h0, h1]
+      · simp [h1]
       · simp only [h0, h1, ↓reduceIte, add_zero]; omega
   have hupper : ∑ z ∈ Z', (5 - hweight5 z) ≤ 3 * Z'.card + 2 * Z0.card + Z1.card := by
     calc
