@@ -315,7 +315,7 @@ theorem zero_covering_q5 (Z : Finset (Fin 5 → Bool)) (S : Finset (Fin 5)) (b :
       uncov.card = (uncov.image restrict).card := (Finset.card_image_of_injOn hinj).symm
       _ ≤ Fintype.card ({c : Fin 5 // c ∉ S} → Bool) := Finset.card_le_univ _
       _ = 2 ^ Fintype.card {c : Fin 5 // c ∉ S} := by
-            rw [Fintype.card_pi]; simp
+            rw [Fintype.card_fun, Fintype.card_bool]
       _ = 2 ^ (5 - S.card) := by
             congr 1
             rw [Fintype.card_subtype_compl, Fintype.card_coe, Fintype.card_fin]

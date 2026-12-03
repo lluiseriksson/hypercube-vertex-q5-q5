@@ -90,12 +90,15 @@ def P_mid (V : ℕ) : Option ℕ :=
       | _, _ => none
     else none
 
-/-- Generate all non-decreasing multisets of length `k` from a sorted list `xs`. -/
-def combWithRepl : List ℕ → ℕ → List (List ℕ)
-  | _, 0 => [[]]
-  | [], _ + 1 => []
-  | x :: xs, k + 1 =>
-      (combWithRepl (x :: xs) k).map (x :: ·) ++ combWithRepl xs (k + 1)
+/-- Generate all non-decreasing multisets of length `k` from a sorted list `xs`
+    (pure structural recursion for kernel `decide` without `WellFounded.fix`). -/
+def combWithReplGo (recCall : List ℕ → List (List ℕ)) : List ℕ → List (List ℕ)
+  | [] => []
+  | y :: ys => (recCall (y :: ys)).map (y :: ·) ++ combWithReplGo recCall ys
+
+def combWithRepl : ℕ → List ℕ → List (List ℕ)
+  | 0, _ => [[]]
+  | k + 1, xs => combWithReplGo (combWithRepl k) xs
 
 /-- Check the Pure-`S_flag` Zero-Covering Inequality on every top-`r` suffix of sorted `ms`. -/
 def satisfiesZeroCover (V : ℕ) (ms : List ℕ) : Bool :=
@@ -104,13 +107,13 @@ def satisfiesZeroCover (V : ℕ) (ms : List ℕ) : Bool :=
     let r := idx + 1
     let top_r := ms.drop (mf - r)
     let z_sum := top_r.foldl (fun acc p => acc + (16 - p)) 0
-    z_sum + (1 <<< (5 - r)) ≥ 32 - V
+    Nat.ble (32 - V) (z_sum + 2 ^ (5 - r))
 
 /-- Enumerate all valid Case-2 `(V, mf, me, mo, ms)` configurations and their exact natural
     upper bounds (over `L5 * D = 768 × 10^9`). -/
 def allCase2Bounds : List ℕ :=
   (List.range 23).flatMap fun V =>
-    let valid_fp := [13, 14, 15, 16].filter fun p => p ≤ V && (M_out_p (V - p)).isSome
+    let valid_fp := [13, 14, 15, 16].filter fun p => Nat.ble p V && (M_out_p (V - p)).isSome
     (List.range 6).flatMap fun mf =>
       (List.range (6 - mf)).flatMap fun me =>
         let mo := 5 - mf - me
@@ -119,7 +122,7 @@ def allCase2Bounds : List ℕ :=
             let base : ℕ := me * v_mid + mo * v_oo
             if mf == 0 then [base]
             else
-              (combWithRepl valid_fp mf).filterMap fun ms =>
+              (combWithRepl mf valid_fp).filterMap fun ms =>
                 if satisfiesZeroCover V ms then
                   let fsum := ms.foldl (fun acc p =>
                     match M_out_p (V - p) with
@@ -133,7 +136,7 @@ def allCase2Bounds : List ℕ :=
     and formal proof that ALL `172` satisfy `val ≤ 706,199,175,320 < 706,204,527,360 = λ_0 * L_5 * D`. -/
 theorem case2_all_172_configs_verified :
     allCase2Bounds.length = 172
-      ∧ allCase2Bounds.all (fun v => v ≤ 706199175320) = true
+      ∧ allCase2Bounds.all (fun v => Nat.ble v 706199175320) = true
       ∧ (706199175320 : ℕ) < lam0_L5D := by
   decide
 

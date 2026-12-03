@@ -45,7 +45,7 @@
 \maketitle
 
 \begin{abstract}
-For $n \ge 5$, let $\exv(Q_n, Q_5)$ be the maximum size of a $Q_5$-free vertex subset of the $n$-dimensional hypercube $Q_n = \{0,1\}^n$, let $\pi_v(Q_n, Q_5) := \exv(Q_n, Q_5)/2^n$, and let $g(n, 5) := 2^n - \exv(Q_n, Q_5) = \CAN(n-5, n, 2)$ be the minimum $Q_5$-vertex transversal size (equivalently, the binary covering array number of strength $n-5$ on $n$ factors), with asymptotic density $\gamma_5 := \lim_{n\to\infty} g(n, 5)/2^n = 1 - \lim_{n\to\infty}\pi_v(Q_n, Q_5)$. Following the disproof of the folklore conjecture $\gamma_d = 1/(d+1)$ for all $d \ge 6$ by Ellis, Ivan, and Leader (2024--2025), dimensions $d \in \{3, 4, 5\}$ remain the only open cases. Prior lower bounds on $\gamma_5$ stood at $\log_2(7)/128 \approx 0.021932$ (Alon--Krech--Szab\'o, 2007), the trivial single-vertex-deletion bound $1/32 = 0.03125$, and finite binary covering array ratios (at most $7/128 = 0.0546875$ at $\CAN(6,11,2) \le 112$ and $33/512 = 0.064453125$ at $\CAN(7,12,2) \le 264$).
+For $n \ge 5$, let $\exv(Q_n, Q_5)$ be the maximum size of a $Q_5$-free vertex subset of the $n$-dimensional hypercube $Q_n = \{0,1\}^n$, let $\pi_v(Q_n, Q_5) := \exv(Q_n, Q_5)/2^n$, and let $g(n, 5) := 2^n - \exv(Q_n, Q_5) = \CAN(n-5, n, 2)$ be the minimum $Q_5$-vertex transversal size (equivalently, the binary covering array number of strength $n-5$ on $n$ factors), with asymptotic density $\gamma_5 := \lim_{n\to\infty} g(n, 5)/2^n = 1 - \lim_{n\to\infty}\pi_v(Q_n, Q_5)$. Following the disproof of the folklore conjecture $\gamma_d = 1/(d+1)$ for all $d \ge 6$ by Ellis, Ivan, and Leader (2024--2025), dimensions $d \in \{3, 4, 5\}$ remain the only open cases. Prior asymptotic lower bounds on $\gamma_5$ stood at $\log_2(7)/128 \approx 0.021932$ (Alon--Krech--Szab\'o, 2007), the trivial single-vertex-deletion bound $1/32 = 0.03125$, and the monotonicity lower bound $3/64 = 0.046875$ from exact $\CAN(2,7,2) = 6$ (Kleitman--Spencer / Katona, 1973), while constructive upper bounds on finite covering arrays cap any monotonicity bound from $n \le 12$ at $\CAN(6,11,2)/2^{11} \le 7/128 = 0.0546875$ and $\CAN(7,12,2)/2^{12} \le 33/512 = 0.064453125$.
 
 Completing our certified full-flag-algebra trilogy across all three open dimensions ($d \in \{3, 4, 5\}$), we lift vertex flag algebras directly to $32$-vertex $Q_5$-subcubes using three exact combinatorial reductions: (i)~a \emph{Hamming-Ball Case-2 Vertex-Count Cap} proving that every Case-2 coloring satisfies $|G_5| = V \le 22$; (ii)~an \emph{Exact Vertex-Count Coupled Opposite-Pair Decomposition} enforcing $|F_a^0| + |F_a^1| = V$ across all five opposite $Q_4$-facet pairs; and (iii)~a \emph{Pure-$S_{\mathrm{flag}}$ Zero-Covering Inequality} pruning all Case-2 configurations to $172$ finite multiset inequalities. Together with a single compact exact integer Gram certificate ($38{,}803$ bytes, $D = 10^8$, $L_4 = 768$, $L_5 = 7{,}680$) across $402$ $Q_4$-classes, $11$ strictly $\Aut(Q_4)$-invariant $Q_4$ blocks, $5$ strictly $\Aut(Q_5)$-invariant $Q_3 \to Q_4$ blocks, $5{,}209$ integer pairwise envelopes, and $498{,}762$ Case-1 $Q_5$ orbit representatives, we certify
 \begin{align*}
@@ -63,7 +63,7 @@ g(n, d) \;:=\; 2^n - \exv(Q_n, Q_d) \;=\; \CAN(n - d, n, 2).
 \]
 By standard subcube averaging, $g(n, d)/2^n$ is monotonically non-decreasing in $n \ge d$ and converges to the asymptotic transversal density $\gamma_d := \lim_{n\to\infty} g(n, d)/2^n = 1 - \lim_{n\to\infty}\pi_v(Q_n, Q_d)$, where $\pi_v(Q_n, Q_d) := \exv(Q_n, Q_d)/2^n$.
 
-For decades, a folklore conjecture asserted $\gamma_d = \frac{1}{d+1}$ (achieved by deleting every $(d+1)$-st Hamming layer, and known to hold for $d \in \{1, 2\}$). In a landmark breakthrough, Ellis, Ivan, and Leader~\cite{EllisIvanLeader2024,EllisIvanLeader2025} disproved this conjecture for all $d \ge 6$ via daisy hypergraphs, leaving $d \in \{3, 4, 5\}$ as the \emph{only three open dimensions}. On the lower-bound side for $d = 5$, Alon, Krech, and Szab\'o~\cite{AlonKrechSzabo2007} proved $\gamma_5 \ge \frac{\log_2 7}{128} \approx 0.021932$; deleting at least one vertex per $Q_5$ gives $\gamma_5 \ge 1/32 = 0.03125$; and finite binary covering array constructions and tables~\cite{CKRS2010} give small-strength ratios such as $\CAN(4,9,2)/2^9 = 20/512 = 0.0390625$, $\CAN(5,10,2)/2^{10} \le 56/1024 = 7/128 = 0.0546875$, $\CAN(6,11,2)/2^{11} \le 112/2048 = 7/128$, and $\CAN(7,12,2)/2^{12} \le 264/4096 = 33/512 = 0.064453125$.
+For decades, a folklore conjecture asserted $\gamma_d = \frac{1}{d+1}$ (achieved by deleting every $(d+1)$-st Hamming layer, and known to hold for $d \in \{1, 2\}$). In a landmark breakthrough, Ellis, Ivan, and Leader~\cite{EllisIvanLeader2024,EllisIvanLeader2025} disproved this conjecture for all $d \ge 6$ via daisy hypergraphs, leaving $d \in \{3, 4, 5\}$ as the \emph{only three open dimensions}. On the lower-bound side for $d = 5$, Alon, Krech, and Szab\'o~\cite{AlonKrechSzabo2007} proved $\gamma_5 \ge \frac{\log_2 7}{128} \approx 0.021932$; deleting at least one vertex per $Q_5$ gives $\gamma_5 \ge 1/32 = 0.03125$; and subcube monotonicity from the exact binary covering array value $\CAN(2,7,2) = 6$ (Kleitman--Spencer~\cite{KleitmanSpencer1973}, Katona~\cite{Katona1973}; equally $\CAN(3,8,2) = 12$) yields $\gamma_5 \ge 6/128 = 3/64 = 0.046875$. Moreover, constructive upper bounds in covering array tables~\cite{CKRS2010} give $\CAN(5,10,2)/2^{10} \le 56/1024 = 7/128 = 0.0546875$, $\CAN(6,11,2)/2^{11} \le 112/2048 = 7/128$, and $\CAN(7,12,2)/2^{12} \le 264/4096 = 33/512 = 0.064453125$, capping any monotonicity lower bound obtainable from $n \le 12$ at $33/512$.
 
 Building on hypercube flag algebras (Razborov~\cite{Razborov2007}, Baber~\cite{Baber2012}) and our companion full-$Q_5$ certifications for $d = 3$~\cite{Eriksson2026Q3Vertex} and $d = 4$~\cite{Eriksson2026Q4Vertex}, we resolve the computational barrier at $d = 5$ by introducing three exact combinatorial reductions for Case-2 colorings on $Q_5$, completing a certified full-flag-algebra trilogy across all three open Ellis--Ivan--Leader dimensions.
 
@@ -89,8 +89,8 @@ and the exact rational diagonal constants ($D = 10^8$) are $K_{02} = 211{,}004{,
 For every $n \ge 5$, the explicit lower bound $g(n, 5)/2^n = \CAN(n - 5, n, 2)/2^n \ge 1 - \mathrm{RHS}\eqref{eq:finite-n}$ is monotonically increasing in $n$ and strictly exceeds:
 \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
 \item $1/32 = 0.03125$ (single-vertex deletion) for all $n \ge 470$;
-\item $7/128 = 0.0546875$ ($\CAN(6, 11, 2)/2^{11}$ ratio) for all $n \ge 894$;
-\item $33/512 = 0.064453125$ ($\CAN(7, 12, 2)/2^{12}$ ratio) for all $n \ge 1{,}437$;
+\item $7/128 = 0.0546875$ (upper bound on $\CAN(6, 11, 2)/2^{11}$) for all $n \ge 894$;
+\item $33/512 = 0.064453125$ (upper bound on $\CAN(7, 12, 2)/2^{12}$) for all $n \ge 1{,}437$;
 \item $1/14$ for all $n \ge 2{,}544$, $1/13$ for all $n \ge 6{,}487$, and $2/25 = 0.08$ for all $n \ge 49{,}586$.
 \end{enumerate}
 \end{corollary}
@@ -106,15 +106,15 @@ Dim.\ $d$ & $1/(d+1)$ & Prior Best $\gamma_d$ LB & Certified Full-$Q_5$ $\gamma_
 \midrule
 $d = 3$ & $1/4 = 0.2500$ & $0.23100$~\cite{Baber2012} & $\ge 0.23608022$~\cite{Eriksson2026Q3Vertex} & $\le 0.76391978$ \\
 $d = 4$ & $1/5 = 0.2000$ & $7/64 = 0.109375$~\cite{CKRS2010} & $\ge 0.14956696 > 1/7$~\cite{Eriksson2026Q4Vertex} & $\le 0.85043304 < 6/7$ \\
-$d = 5$ & $1/6 = 0.1667$ & $\le 33/512 = 0.064453^\dagger$ & $\ge 0.080462855 > 2/25$ (Thm.~\ref{thm:main}) & $\le 0.919537145 < 23/25$ \\
+$d = 5$ & $1/6 = 0.1667$ & $3/64 = 0.046875^\dagger$ & $\ge 0.080462855 > 2/25$ (Thm.~\ref{thm:main}) & $\le 0.919537145 < 23/25$ \\
 \bottomrule
 \end{tabular}\\[3pt]
-{\scriptsize $^\dagger$Alon--Krech--Szab\'o~\cite{AlonKrechSzabo2007} gives $\log_2(7)/128 \approx 0.021932$; finite covering array upper bounds give $\CAN(6,11,2)/2^{11} \le 7/128$ and $\CAN(7,12,2)/2^{12} \le 33/512$~\cite{CKRS2010}.}
+{\scriptsize $^\dagger$Exact $\CAN(2,7,2)/2^7 = 3/64$~\cite{KleitmanSpencer1973,Katona1973} (Alon--Krech--Szab\'o~\cite{AlonKrechSzabo2007}: $\log_2(7)/128 \approx 0.021932$); constructive upper bounds cap finite $n \le 12$ monotonicity ratios at $\CAN(7,12,2)/2^{12} \le 33/512 = 0.064453$~\cite{CKRS2010}.}
 \end{table}
 
 \section{Exact Combinatorial Reductions on \texorpdfstring{$Q_5$}{Q5}}
 
-A naive opposite-face pigeonhole reduction on $Q_5$ for $Q_5$-free vertex subsets suffers from a severe slack bottleneck: because the full $16$-vertex $Q_4$ (`0xFFFF`) is permitted as a facet of a $Q_5$-free coloring, uncoupled Case-2 tail inequalities pair dense $S_{\mathrm{flag}}$ facets ($|F| \in \{13, 14, 15, 16\}$) against worst-case $\mathrm{Out}$ facets regardless of total vertex count, stalling $\gamma_5$ around $0.076$. We eliminate this bottleneck with three exact, Lean-verified combinatorial lemmas on $Q_5$.
+A naive opposite-face pigeonhole reduction on $Q_5$ for $Q_5$-free vertex subsets suffers from a severe slack bottleneck: because the full $16$-vertex $Q_4$ (\texttt{0xFFFF}) is permitted as a facet of a $Q_5$-free coloring, uncoupled Case-2 tail inequalities pair dense $S_{\mathrm{flag}}$ facets ($|F| \in \{13, 14, 15, 16\}$) against worst-case $\mathrm{Out}$ facets regardless of total vertex count, stalling $\gamma_5$ around $0.076$. We eliminate this bottleneck with three exact, Lean-verified combinatorial lemmas on $Q_5$.
 
 \begin{lemma}[Exact Opposite-Pair Vertex Partition; Lean: \texttt{opposite\_pair\_vertex\_sum}]\label{lem:opp-sum}
 Let $G_5 \subseteq Q_5$ have cardinality $V := |G_5| \in \{0, \dots, 31\}$. For every coordinate $a \in \{0, 1, 2, 3, 4\}$, the opposite $Q_4$-facets $F_a^0 := \{v \in G_5 : v_a = 0\}$ and $F_a^1 := \{v \in G_5 : v_a = 1\}$ partition $G_5$, so $|F_a^0| + |F_a^1| = V$.
@@ -224,7 +224,7 @@ M_{\mathrm{flag}}(m_f, p) &:= \max_{c \in S_{\mathrm{flag}},\, |c|=p} \Bigl(B_4(
 P_{\mathrm{oo}}(V) &:= \max_{p_1+p_2=V}\bigl(M_{\mathrm{out}}(p_1) + M_{\mathrm{out}}(p_2)\bigr), \\
 P_{\mathrm{mid}}(V) &:= \max_{p_1+p_2=V}\bigl(M_{\mathrm{mid}}(p_1) + M_{\mathrm{out}}(p_2)\bigr),
 \end{align*}
-and letting $p_1 \le \dots \le p_{m_f}$ ($p_a \in \{13, 14, 15, 16\}$) be the sorted popcounts of the $m_f$ $S_{\mathrm{flag}}$ facets, Lemmas~\ref{lem:opp-sum} and~\ref{lem:zero-cover} guarantee that $V - p_a \in \{3, \dots, 9\}$ for every $a$ and that every suffix $p_{m_f-r+1}, \dots, p_{m_f}$ ($1 \le r \le m_f$) satisfies $\sum_{a=m_f-r+1}^{m_f} (16 - p_a) + 2^{5-r} \ge 32 - V$, with
+and letting $p_1 \le \dots \le p_{m_f}$ ($p_a \in \{13, 14, 15, 16\}$) be the sorted popcounts of the $m_f$ $S_{\mathrm{flag}}$ facets, Lemmas~\ref{lem:opp-sum} and~\ref{lem:zero-cover} guarantee that $V - p_a \in \{3, \dots, 9\}$ for every $a$ (since every class in $\mathrm{Out}$ has $|c| \in \{3, \dots, 9\}$) and that every suffix $p_{m_f-r+1}, \dots, p_{m_f}$ ($1 \le r \le m_f$) satisfies $\sum_{a=m_f-r+1}^{m_f} (16 - p_a) + 2^{5-r} \ge 32 - V$, while whenever $m_e \ge 1$ (resp.\ $m_o \ge 1$) the index set defining $P_{\mathrm{mid}}(V)$ (resp.\ $P_{\mathrm{oo}}(V)$) is nonempty, yielding
 \[
 \Psi(G_5) \;\le\; \frac{1}{10}\!\left(\sum_{a=1}^{m_f}\bigl(M_{\mathrm{flag}}(m_f, p_a) + M_{\mathrm{out}}(V - p_a)\bigr) + m_e P_{\mathrm{mid}}(V) + m_o P_{\mathrm{oo}}(V)\right).
 \]
@@ -252,7 +252,7 @@ Theorem~\ref{thm:main} raises $\gamma_5$ to $[0.080462855, 1/6]$. Can lifting to
 \end{problem}
 
 \begin{problem}[Sharpening Finite-$n$ Covering Array Lower Bounds]
-Can reducing the diagonal constant $K_{23}$ via trace-regularized SDP objectives bring the threshold for beating $\CAN(7, 12, 2)/2^{12} = 33/512$ below $n = 200$, yielding improved explicit lower bounds for concrete finite binary covering array numbers $\CAN(n - 5, n, 2)$?
+Can reducing the diagonal constant $K_{23}$ via trace-regularized SDP objectives bring the threshold for beating the $n=12$ covering array upper bound $33/512$ on $\CAN(7, 12, 2)/2^{12}$ below $n = 200$, yielding improved explicit lower bounds for concrete finite binary covering array numbers $\CAN(n - 5, n, 2)$?
 \end{problem}
 
 \begin{thebibliography}{10}
@@ -280,12 +280,22 @@ Discrete Appl.\ Math.\ \textbf{158} (2010), no.~11, 1158--1180.
 \bibitem{EllisIvanLeader2024}
 D.~Ellis, M.-R.~Ivan, and I.~Leader,
 \emph{Tur\'an densities for daisies and hypercubes},
-arXiv:2401.16289 (2024).
+Bull.\ London Math.\ Soc.\ (2024), arXiv:2401.16289.
 
 \bibitem{EllisIvanLeader2025}
 D.~Ellis, M.-R.~Ivan, and I.~Leader,
-\emph{Small sets in the hypercube meeting every $d$-dimensional subcube},
-arXiv:2502.17432 (2025).
+\emph{Tur\'an densities for small hypercubes},
+SIAM J.\ Discrete Math.\ \textbf{39} (2025), no.~2, 1363--1371, arXiv:2411.09445.
+
+\bibitem{Katona1973}
+G.~O.~H.~Katona,
+\emph{Two applications (for search theory and truth functions) of Sperner type theorems},
+Period.\ Math.\ Hungar.\ \textbf{3} (1973), 19--26.
+
+\bibitem{KleitmanSpencer1973}
+D.~J.~Kleitman and J.~Spencer,
+\emph{Families of $k$-independent sets},
+Discrete Math.\ \textbf{6} (1973), no.~3, 255--262.
 
 \bibitem{Eriksson2026Q3Vertex}
 L.~Eriksson,
