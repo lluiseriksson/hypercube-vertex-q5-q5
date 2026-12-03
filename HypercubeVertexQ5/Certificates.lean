@@ -132,9 +132,9 @@ def allCase2Bounds : List ℕ :=
                 else none
         | _, _ => []
 
+set_option maxRecDepth 200000 in
 /-- Exact count of valid Zero-Covering + Vertex-Count Coupled Case-2 configurations (`172`),
     and formal proof that ALL `172` satisfy `val ≤ 706,199,175,320 < 706,204,527,360 = λ_0 * L_5 * D`. -/
-set_option maxRecDepth 200000 in
 theorem case2_all_172_configs_verified :
     allCase2Bounds.length = 172
       ∧ allCase2Bounds.all (fun v => Nat.ble v 706199175320) = true
