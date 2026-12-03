@@ -69,35 +69,28 @@ theorem gram_psd {r nf : ℕ} (R : Fin r → Fin nf → ℚ) {D : ℚ} (hD : 0 <
 theorem gram_abs_entry_le_diag_max {r nf : ℕ} (R : Fin r → Fin nf → ℚ) {D K : ℚ} (hD : 0 < D)
     (hdiag : ∀ i : Fin nf, gramEntry R D i i ≤ K) (i j : Fin nf) :
     |gramEntry R D i j| ≤ K := by
-  have h2 : ∀ k : Fin r, 2 * |R k i * R k j| ≤ R k i ^ 2 + R k j ^ 2 := by
-    intro k
-    have ha := sq_nonneg (|R k i| - |R k j|)
-    have hb : |R k i * R k j| = |R k i| * |R k j| := abs_mul _ _
-    have hsqi : |R k i| ^ 2 = R k i ^ 2 := sq_abs _
-    have hsqj : |R k j| ^ 2 = R k j ^ 2 := sq_abs _
-    nlinarith
-  have hsum : 2 * |∑ k : Fin r, R k i * R k j| ≤
-      (∑ k : Fin r, R k i ^ 2) + (∑ k : Fin r, R k j ^ 2) := by
-    have htri : |∑ k : Fin r, R k i * R k j| ≤ ∑ k : Fin r, |R k i * R k j| :=
-      abs_sum_le_sum_abs _ _
-    have hmul : 2 * ∑ k : Fin r, |R k i * R k j| ≤ ∑ k : Fin r, (R k i ^ 2 + R k j ^ 2) := by
-      rw [mul_sum]
-      exact sum_le_sum fun k _ => h2 k
-    rw [sum_add_distrib] at hmul
-    linarith
   have hi := hdiag i
   have hj := hdiag j
   simp only [gramEntry] at hi hj ⊢
-  rw [abs_div, abs_of_pos hD]
-  have hsi : (∑ k : Fin r, R k i ^ 2) = ∑ k : Fin r, R k i * R k i := by
-    apply sum_congr rfl; intro k _; ring
-  have hsj : (∑ k : Fin r, R k j ^ 2) = ∑ k : Fin r, R k j * R k j := by
-    apply sum_congr rfl; intro k _; ring
-  rw [hsi, hsj] at hsum
   have hi' : ∑ k : Fin r, R k i * R k i ≤ K * D := (div_le_iff₀ hD).mp hi
   have hj' : ∑ k : Fin r, R k j * R k j ≤ K * D := (div_le_iff₀ hD).mp hj
-  rw [div_le_iff₀ hD]
-  linarith
+  have hpos_sum : 2 * (∑ k : Fin r, R k i * R k j) ≤
+      (∑ k : Fin r, R k i * R k i) + (∑ k : Fin r, R k j * R k j) := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun k _ => ?_
+    nlinarith [sq_nonneg (R k i - R k j)]
+  have hneg_sum : -((∑ k : Fin r, R k i * R k i) + (∑ k : Fin r, R k j * R k j)) ≤
+      2 * (∑ k : Fin r, R k i * R k j) := by
+    have h0 : 0 ≤ (∑ k : Fin r, R k i * R k i) + (∑ k : Fin r, R k j * R k j)
+        + 2 * (∑ k : Fin r, R k i * R k j) := by
+      rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      refine Finset.sum_nonneg fun k _ => ?_
+      nlinarith [sq_nonneg (R k i + R k j)]
+    linarith
+  rw [abs_le]
+  constructor
+  · rw [le_div_iff₀ hD]; linarith
+  · rw [div_le_iff₀ hD]; linarith
 
 theorem avg_le_of_pointwise {α : Type*} [Fintype α] [Nonempty α] (f : α → ℚ) (M : ℚ)
     (h : ∀ a : α, f a ≤ M) :
@@ -123,30 +116,23 @@ theorem offdiag_one_step_lower {r nf m : ℕ} (hm : 2 ≤ m)
     have : (2 : ℚ) ≤ (m : ℚ) := by exact_mod_cast hm
     linarith
   have hden : (0 : ℚ) < (m : ℚ) * ((m : ℚ) - 1) := mul_pos hm0 hm1
-  let x : Fin nf → ℚ := fun i => (Finset.univ.filter (fun a : Fin m => idx a = i)).card
   have hpsd : 0 ≤ ∑ a : Fin m, ∑ b : Fin m, gramEntry R D (idx a) (idx b) := by
-    have hq := gram_psd R hD x
     have hrew :
-        (∑ i : Fin nf, ∑ j : Fin nf, x i * gramEntry R D i j * x j)
-          = ∑ a : Fin m, ∑ b : Fin m, gramEntry R D (idx a) (idx b) := by
-      have hinner : ∀ i : Fin nf,
-          (∑ j : Fin nf, x i * gramEntry R D i j * x j)
-            = x i * ∑ b : Fin m, gramEntry R D i (idx b) := by
-        intro i
-        have hb : ∑ b : Fin m, gramEntry R D i (idx b)
-            = ∑ j : Fin nf, x j * gramEntry R D i j := by
-          rw [← Finset.sum_fiberwise_of_maps_to (g := idx) (t := Finset.univ)
-            (fun _ _ => Finset.mem_univ _)]
-          apply sum_congr rfl; intro j _
-          simp [x, Finset.sum_const, nsmul_eq_mul]
-        rw [hb, Finset.mul_sum]
-        apply sum_congr rfl; intro j _; ring
-      simp_rw [hinner]
-      rw [← Finset.sum_fiberwise_of_maps_to (g := idx) (t := Finset.univ)
-        (fun _ _ => Finset.mem_univ _)]
-      apply sum_congr rfl; intro i _
-      simp [x, Finset.sum_const, nsmul_eq_mul]
-    linarith
+        (∑ a : Fin m, ∑ b : Fin m, gramEntry R D (idx a) (idx b))
+          = (∑ k : Fin r, (∑ a : Fin m, R k (idx a)) ^ 2) / D := by
+      simp only [gramEntry, ← Finset.sum_div]
+      congr 1
+      calc
+        ∑ a : Fin m, ∑ b : Fin m, ∑ k : Fin r, R k (idx a) * R k (idx b)
+            = ∑ a : Fin m, ∑ k : Fin r, ∑ b : Fin m, R k (idx a) * R k (idx b) :=
+              Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+        _ = ∑ k : Fin r, ∑ a : Fin m, ∑ b : Fin m, R k (idx a) * R k (idx b) := Finset.sum_comm
+        _ = ∑ k : Fin r, (∑ a : Fin m, R k (idx a)) ^ 2 := by
+              refine Finset.sum_congr rfl fun k _ => ?_
+              rw [sq, Finset.sum_mul]
+              exact Finset.sum_congr rfl fun a _ => (Finset.mul_sum ..).symm
+    rw [hrew]
+    exact div_nonneg (Finset.sum_nonneg fun k _ => sq_nonneg _) hD.le
   have hsplit :
       (∑ a : Fin m, ∑ b : Fin m, gramEntry R D (idx a) (idx b))
         = (∑ a : Fin m, gramEntry R D (idx a) (idx a))
@@ -184,7 +170,7 @@ theorem opposite_pair_vertex_sum (G : Finset (Fin 5 → Bool)) (c : Fin 5) :
     (G.filter (fun v => v c = false)).card + (G.filter (fun v => v c = true)).card = G.card := by
   have h := Finset.card_filter_add_card_filter_not (s := G) (p := fun v => v c = false)
   have hnot : G.filter (fun v => ¬(v c = false)) = G.filter (fun v => v c = true) := by
-    ext v; simp [Bool.eq_false_iff]
+    ext v; simp only [Finset.mem_filter]; cases hv : v c <;> simp
   rw [hnot] at h
   exact h
 
@@ -199,7 +185,7 @@ theorem zero_coords_eq_five_sub_weight (v : Fin 5 → Bool) :
     (p := fun c => v c = false)
   have hnot : (Finset.univ : Finset (Fin 5)).filter (fun c => ¬(v c = false)) =
       (Finset.univ : Finset (Fin 5)).filter (fun c => v c = true) := by
-    ext c; simp [Bool.eq_false_iff]
+    ext c; simp only [Finset.mem_filter]; cases hv : v c <;> simp
   rw [hnot] at h
   simpa [hweight5] using h
 
@@ -328,7 +314,8 @@ theorem zero_covering_q5 (Z : Finset (Fin 5 → Bool)) (S : Finset (Fin 5)) (b :
     calc
       uncov.card = (uncov.image restrict).card := (Finset.card_image_of_injOn hinj).symm
       _ ≤ Fintype.card ({c : Fin 5 // c ∉ S} → Bool) := Finset.card_le_univ _
-      _ = 2 ^ Fintype.card {c : Fin 5 // c ∉ S} := by simp [Fintype.card_fun]
+      _ = 2 ^ Fintype.card {c : Fin 5 // c ∉ S} := by
+            rw [Fintype.card_pi]; simp
       _ = 2 ^ (5 - S.card) := by
             congr 1
             rw [Fintype.card_subtype_compl, Fintype.card_coe, Fintype.card_fin]
@@ -411,7 +398,8 @@ theorem pairwise_envelope_reduction_q5 {mf : ℕ} (u : Fin mf → ℚ) :
         apply sum_congr rfl; intro i _
         by_cases h : i ≠ j
         · simp [h, ne_comm.mp h]
-        · simp [h, ne_comm.mp]
+        · have h' : ¬(j ≠ i) := fun hji => h (ne_comm.mp hji)
+          simp [h, h']
       rw [heq]
       exact hpart
     rw [hsplit, hpart, hpart2, Finset.sum_div, Finset.mul_sum]

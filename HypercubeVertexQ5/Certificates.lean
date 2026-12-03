@@ -19,8 +19,8 @@ Formalizes in Lean 4.31.0 (0 `sorry`, 0 `admit`, 0 `native_decide`, standard axi
 
 namespace HypercubeVertexQ5
 
-def L5D_int : ℤ := 768000000000
-def lam0_L5D : ℤ := 706204527360
+def L5D_nat : ℕ := 768000000000
+def lam0_L5D : ℕ := 706204527360
 
 def lam0_Q5 : ℚ := 183907429 / 200000000
 def gamma5_LB : ℚ := 16092571 / 200000000
@@ -32,7 +32,7 @@ def K23_Q5 : ℚ := 1376579005 / Dscale
 def K34_Q5 : ℚ := 72634586 / Dscale
 
 /-- Exact certified `M_out(p)` (over `L4 * D = 7.68 × 10^10`) for `p ∈ {3..9}` (`Out` has no `p ∈ {0,1,2}` since `|Orb| ≤ 64`). -/
-def M_out_p (p : ℕ) : Option ℤ :=
+def M_out_p (p : ℕ) : Option ℕ :=
   match p with
   | 3 => some 36550776816
   | 4 => some 42455804536
@@ -44,7 +44,7 @@ def M_out_p (p : ℕ) : Option ℤ :=
   | _ => none
 
 /-- Exact certified `M_mid(p)` (over `L4 * D`) for `p ∈ {0..12}`. -/
-def M_mid_p (p : ℕ) : Option ℤ :=
+def M_mid_p (p : ℕ) : Option ℕ :=
   match p with
   | 0 => some 39253172736
   | 1 => some 28913280144
@@ -62,7 +62,7 @@ def M_mid_p (p : ℕ) : Option ℤ :=
   | _ => none
 
 /-- Exact certified `M_flag(mf, p)` (over `L4 * D`) for `mf ∈ {1..5}`, `p ∈ {13..16}`. -/
-def M_flag_p (mf p : ℕ) : ℤ :=
+def M_flag_p (mf p : ℕ) : ℕ :=
   match mf, p with
   | 1, 13 => 73650662864 | 1, 14 => 80863075584 | 1, 15 => 68722556832 | 1, 16 => 80927486208
   | 2, 13 => 76518534896 | 2, 14 => 83437228608 | 2, 15 => 73153651488 | 2, 16 => 84055486656
@@ -71,10 +71,10 @@ def M_flag_p (mf p : ℕ) : ℤ :=
   | 5, 13 => 86712224552 | 5, 14 => 97758333552 | 5, 15 => 86446935456 | 5, 16 => 93439488000
   | _, _ => 0
 
-def optMax (xs : List ℤ) : Option ℤ :=
-  xs.foldl (fun acc x => match acc with | none => some x | some m => some (if Int.ble m x then x else m)) none
+def optMax (xs : List ℕ) : Option ℕ :=
+  xs.foldl (fun acc x => match acc with | none => some x | some m => some (if m ≤ x then x else m)) none
 
-def P_oo (V : ℕ) : Option ℤ :=
+def P_oo (V : ℕ) : Option ℕ :=
   optMax <| (List.range 10).filterMap fun p1 =>
     if p1 ≤ V then
       match M_out_p p1, M_out_p (V - p1) with
@@ -82,7 +82,7 @@ def P_oo (V : ℕ) : Option ℤ :=
       | _, _ => none
     else none
 
-def P_mid (V : ℕ) : Option ℤ :=
+def P_mid (V : ℕ) : Option ℕ :=
   optMax <| (List.range 13).filterMap fun p1 =>
     if p1 ≤ V then
       match M_mid_p p1, M_out_p (V - p1) with
@@ -106,9 +106,9 @@ def satisfiesZeroCover (V : ℕ) (ms : List ℕ) : Bool :=
     let z_sum := top_r.foldl (fun acc p => acc + (16 - p)) 0
     z_sum + (1 <<< (5 - r)) ≥ 32 - V
 
-/-- Enumerate all valid Case-2 `(V, mf, me, mo, ms)` configurations and their exact integer
+/-- Enumerate all valid Case-2 `(V, mf, me, mo, ms)` configurations and their exact natural
     upper bounds (over `L5 * D = 768 × 10^9`). -/
-def allCase2Bounds : List ℤ :=
+def allCase2Bounds : List ℕ :=
   (List.range 23).flatMap fun V =>
     let valid_fp := [13, 14, 15, 16].filter fun p => p ≤ V && (M_out_p (V - p)).isSome
     (List.range 6).flatMap fun mf =>
@@ -116,7 +116,7 @@ def allCase2Bounds : List ℤ :=
         let mo := 5 - mf - me
         match (if mo > 0 then P_oo V else some 0), (if me > 0 then P_mid V else some 0) with
         | some v_oo, some v_mid =>
-            let base : ℤ := (me : ℤ) * v_mid + (mo : ℤ) * v_oo
+            let base : ℕ := me * v_mid + mo * v_oo
             if mf == 0 then [base]
             else
               (combWithRepl valid_fp mf).filterMap fun ms =>
@@ -133,13 +133,13 @@ def allCase2Bounds : List ℤ :=
     and formal proof that ALL `172` satisfy `val ≤ 706,199,175,320 < 706,204,527,360 = λ_0 * L_5 * D`. -/
 theorem case2_all_172_configs_verified :
     allCase2Bounds.length = 172
-      ∧ allCase2Bounds.all (fun v => Int.ble v 706199175320) = true
-      ∧ (706199175320 : ℤ) < lam0_L5D := by
+      ∧ allCase2Bounds.all (fun v => v ≤ 706199175320) = true
+      ∧ (706199175320 : ℕ) < lam0_L5D := by
   decide
 
 theorem lam0_exact_fraction :
-    (lam0_L5D : ℚ) / (L5D_int : ℚ) = lam0_Q5 ∧ 1 - lam0_Q5 = gamma5_LB := by
-  unfold lam0_L5D L5D_int lam0_Q5 gamma5_LB
+    (lam0_L5D : ℚ) / (L5D_nat : ℚ) = lam0_Q5 ∧ 1 - lam0_Q5 = gamma5_LB := by
+  unfold lam0_L5D L5D_nat lam0_Q5 gamma5_LB
   norm_num
 
 theorem headline_asymptotic_bounds :
@@ -179,13 +179,13 @@ theorem finitePiV5UB_antitone {n1 n2 : ℕ} (h5 : 5 ≤ n1) (hle : n1 ≤ n2) :
     have hdiff :
         (4 * (n1 : ℚ) - 6) * (((n2 : ℚ) - 2) * ((n2 : ℚ) - 3))
           - (4 * (n2 : ℚ) - 6) * (((n1 : ℚ) - 2) * ((n1 : ℚ) - 3))
-          = ((n2 : ℚ) - (n1 : ℚ)) * (4 * (n1 : ℚ) * (n2 : ℚ) - 6 * (n1 : ℚ) - 6 * (n2 : ℚ) + 12) := by
+          = ((n2 : ℚ) - (n1 : ℚ)) * (4 * (n1 : ℚ) * (n2 : ℚ) - 6 * (n1 : ℚ) - 6 * (n2 : ℚ) + 6) := by
       ring
     have hn : (0 : ℚ) ≤ (n2 : ℚ) - (n1 : ℚ) := by linarith
-    have hq : (0 : ℚ) ≤ 4 * (n1 : ℚ) * (n2 : ℚ) - 6 * (n1 : ℚ) - 6 * (n2 : ℚ) + 12 := by
+    have hq : (0 : ℚ) ≤ 4 * (n1 : ℚ) * (n2 : ℚ) - 6 * (n1 : ℚ) - 6 * (n2 : ℚ) + 6 := by
       have : (0 : ℚ) ≤ ((n1 : ℚ) - 2) * ((n2 : ℚ) - 2) := mul_nonneg (by linarith) (by linarith)
       nlinarith
-    have hprod : (0 : ℚ) ≤ ((n2 : ℚ) - (n1 : ℚ)) * (4 * (n1 : ℚ) * (n2 : ℚ) - 6 * (n1 : ℚ) - 6 * (n2 : ℚ) + 12) :=
+    have hprod : (0 : ℚ) ≤ ((n2 : ℚ) - (n1 : ℚ)) * (4 * (n1 : ℚ) * (n2 : ℚ) - 6 * (n1 : ℚ) - 6 * (n2 : ℚ) + 6) :=
       mul_nonneg hn hq
     linarith
   have ht12 : K12_Q5 / ((n2 : ℚ) - 2) ≤ K12_Q5 / ((n1 : ℚ) - 2) :=
