@@ -156,9 +156,9 @@ Every zero $z \in Z$ either lies in at least one facet $F_{c_a}^{b_a}$ (contribu
   arr/.style={-{Stealth[length=5pt]}, thick, black!75}
 ]
   \node[box, text width=6.4cm] (top) {Any $Q_5$-free vertex subset $G_5 \in \{0,1\}^{32} \setminus \{\mathbf{1}\}$\\$10$ $Q_4$-facets in $5$ opposite pairs ($|F_a^0| + |F_a^1| = V$)};
-  \node[casebox, below left=0.85cm and -1.0cm of top, text width=5.6cm] (c1) {\textbf{Case 1:} $\exists$ opposite pair in $S_{\mathrm{enum}}$\\$\Stab(c_0)$-orbit cover: $498{,}762$ reps\\($1{,}815{,}486$ valid pairs, $0$ omitted)\\Exact integer $\Psi(G_5) \le \lambda_0$};
-  \node[casebox, below right=0.85cm and -1.0cm of top, text width=5.6cm] (c2) {\textbf{Case 2:} No opposite pair in $S_{\mathrm{enum}}$\\$\mathrm{Out} \subseteq \{|c| \le 9\} \Rightarrow$ Hamming-Ball $V \le 22$\\$V$-Coupled Pairs + Pure-$S_{\mathrm{flag}}$ Zero-Covering\\$172$ multiset configs (Lean~4) $< \lambda_0$};
-  \node[resbox, below=3.65cm of top, text width=11.0cm] (bot) {Certified Asymptotic Bounds ($n \to \infty$, plus explicit finite-$n$ bounds $\forall n \ge 5$):\\[2pt]
+  \node[casebox, text width=5.4cm] (c1) at (-3.15,-2.0) {\textbf{Case 1:} $\exists$ opposite pair in $S_{\mathrm{enum}}$\\$\Stab(c_0)$-orbit cover: $498{,}762$ reps\\($1{,}815{,}486$ valid pairs, $0$ omitted)\\Exact integer $\Psi(G_5) \le \lambda_0$};
+  \node[casebox, text width=5.4cm] (c2) at (3.15,-2.0) {\textbf{Case 2:} No opposite pair in $S_{\mathrm{enum}}$\\$\mathrm{Out} \subseteq \{|c| \le 9\} \Rightarrow$ Hamming-Ball $V \le 22$\\$V$-Coupled Pairs + Pure-$S_{\mathrm{flag}}$ Zero-Covering\\$172$ multiset configs (Lean~4) $< \lambda_0$};
+  \node[resbox, text width=11.0cm] (bot) at (0,-4.45) {Certified Asymptotic Bounds ($n \to \infty$, plus explicit finite-$n$ bounds $\forall n \ge 5$):\\[2pt]
   $\lim_{n\to\infty}\pi_v(Q_n, Q_5) \le \frac{183{,}907{,}429}{200{,}000{,}000} < \frac{23}{25}$,\qquad $\gamma_5 \ge \frac{16{,}092{,}571}{200{,}000{,}000} > \frac{2}{25}$};
 
   \draw[arr] (top.south) -- ++(0,-0.32) -| (c1.north);
