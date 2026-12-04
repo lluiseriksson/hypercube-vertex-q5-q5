@@ -88,9 +88,25 @@ def main():
     L5 = cert["L5"]
     lam0_L5 = cert["claimed"]["lam0_num_L5D"]
 
-    # 1. Independent Burnside Lemma Check on Q4 vertex subsets (65,536 masks, |Aut(Q4)| = 384)
+    # 1. Independent Burnside Lemma Checks on Q3 (256 masks, |Aut(Q3)| = 48 -> 22 classes)
+    #    and Q4 (65,536 masks, |Aut(Q4)| = 384 -> 402 classes)
     autos3 = cube_autos(3)
     autos4 = cube_autos(4)
+    fixed_sum3 = 0
+    for mp in autos3:
+        seen3 = [False] * 8
+        cycles3 = 0
+        for v in range(8):
+            if not seen3[v]:
+                cycles3 += 1
+                cur = v
+                while not seen3[cur]:
+                    seen3[cur] = True
+                    cur = mp[cur]
+        fixed_sum3 += 1 << cycles3
+    assert fixed_sum3 % 48 == 0 and fixed_sum3 // 48 == 22
+    print(f"[BURNSIDE] Q3 vertex subsets: {fixed_sum3} // 48 = 22 classes (256 masks).", flush=True)
+
     fixed_sum = 0
     for mp in autos4:
         seen = [False] * 16

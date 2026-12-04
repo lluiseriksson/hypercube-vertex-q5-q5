@@ -47,17 +47,17 @@
 \begin{abstract}
 For $n \ge 5$, let $\exv(Q_n, Q_5)$ be the maximum size of a $Q_5$-free vertex subset of the $n$-dimensional hypercube $Q_n = \{0,1\}^n$, let $\pi_v(Q_n, Q_5) := \exv(Q_n, Q_5)/2^n$, and let $g(n, 5) := 2^n - \exv(Q_n, Q_5) = \CAN(n-5, n, 2)$ be the minimum $Q_5$-vertex transversal size (equivalently, the binary covering array number of strength $n-5$ on $n$ factors), with asymptotic density $\gamma_5 := \lim_{n\to\infty} g(n, 5)/2^n = 1 - \lim_{n\to\infty}\pi_v(Q_n, Q_5)$. Following the disproof of the folklore conjecture $\gamma_d = 1/(d+1)$ for all $d \ge 6$ by Ellis, Ivan, and Leader (2024--2025), dimensions $d \in \{3, 4, 5\}$ remain the only open cases. Prior asymptotic lower bounds on $\gamma_5$ stood at $\log_2(7)/128 \approx 0.021932$ (Alon--Krech--Szab\'o, 2007), the trivial single-vertex-deletion bound $1/32 = 0.03125$, and the monotonicity lower bound $3/64 = 0.046875$ from exact $\CAN(2,7,2) = 6$ (Kleitman--Spencer / Katona, 1973), while constructive upper bounds on finite covering arrays cap any monotonicity bound from $n \le 12$ at $\CAN(6,11,2)/2^{11} \le 7/128 = 0.0546875$ and $\CAN(7,12,2)/2^{12} \le 33/512 = 0.064453125$.
 
-Completing our certified full-flag-algebra trilogy across all three open dimensions ($d \in \{3, 4, 5\}$), we lift vertex flag algebras directly to $32$-vertex $Q_5$-subcubes using three exact combinatorial reductions: (i)~a \emph{Hamming-Ball Case-2 Vertex-Count Cap} proving that every Case-2 coloring satisfies $|G_5| = V \le 22$; (ii)~an \emph{Exact Vertex-Count Coupled Opposite-Pair Decomposition} enforcing $|F_a^0| + |F_a^1| = V$ across all five opposite $Q_4$-facet pairs; and (iii)~a \emph{Pure-$S_{\mathrm{flag}}$ Zero-Covering Inequality} pruning all Case-2 configurations to $172$ finite multiset inequalities. Together with a single compact exact integer Gram certificate ($38{,}803$ bytes, $D = 10^8$, $L_4 = 768$, $L_5 = 7{,}680$) across $402$ $Q_4$-classes, $11$ strictly $\Aut(Q_4)$-invariant $Q_4$ blocks, $5$ strictly $\Aut(Q_5)$-invariant $Q_3 \to Q_4$ blocks, $5{,}209$ integer pairwise envelopes, and $498{,}762$ Case-1 $Q_5$ orbit representatives, we certify
+Completing our certified full-flag-algebra trilogy across all three open dimensions ($d \in \{3, 4, 5\}$), we overcome the structural obstacle unique to $d = 5$---where the full $16$-vertex facet \texttt{0xFFFF} is allowed inside $Q_5$-free colorings---by introducing three exact combinatorial reductions on $Q_5$: (i)~a sharp \emph{Hamming-Ball Case-2 Vertex-Count Cap} proving that every Case-2 coloring satisfies $|G_5| = V \le 22$; (ii)~an \emph{Exact Vertex-Count Coupled Opposite-Pair Decomposition} enforcing $|F_a^0| + |F_a^1| = V$ across all five opposite $Q_4$-facet pairs; and (iii)~a \emph{Pure-$S_{\mathrm{flag}}$ Zero-Covering Inequality} pruning all Case-2 configurations to $172$ finite multiset inequalities. Together with a single compact exact integer Gram certificate ($38{,}803$ bytes, $D = 10^8$, $L_4 = 768$, $L_5 = 7{,}680$) across $402$ $Q_4$-classes, $22$ $Q_3$-orbits, $11$ strictly $\Aut(Q_4)$-invariant $Q_4$ blocks, $5$ strictly $\Aut(Q_5)$-invariant $Q_3 \to Q_4$ blocks, $5{,}209$ integer pairwise envelopes, and $498{,}762$ Case-1 $Q_5$ orbit representatives, we certify
 \begin{align*}
 \lim_{n\to\infty}\pi_v(Q_n, Q_5) &\;\le\; \frac{183{,}907{,}429}{200{,}000{,}000} \;=\; 0.919537145 \;<\; \frac{23}{25}, \\
 \gamma_5 &\;\ge\; \frac{16{,}092{,}571}{200{,}000{,}000} \;=\; 0.080462855 \;>\; \frac{2}{25},
 \end{align*}
-along with an explicit finite-$n$ lower bound valid for every $n \ge 5$, strictly exceeding $1/32$ for $n \ge 470$, $7/128$ for $n \ge 894$, $33/512$ for $n \ge 1{,}437$, $1/14$ for $n \ge 2{,}544$, $1/13$ for $n \ge 6{,}487$, and $2/25$ for $n \ge 49{,}586$. All exhaustive integer checks are verified in $15.5$\,s by two AST-audited zero-float pure-stdlib Python scripts, while $22$ theorems—including the Hamming-ball cap, Zero-Covering inequality, all $172$ Case-2 multiset inequalities, and all six finite-$n$ thresholds—are formally proved in Lean~4.31.0 (zero \texttt{sorry}, standard axioms only).
+along with an explicit finite-$n$ lower bound valid for every $n \ge 5$, strictly exceeding $1/32$ for $n \ge 470$, $7/128$ for $n \ge 894$, $33/512$ for $n \ge 1{,}437$, $1/14$ for $n \ge 2{,}544$, $1/13$ for $n \ge 6{,}487$, and $2/25$ for $n \ge 49{,}586$. All exhaustive integer checks are verified in $15.5$\,s ($19$\,s on GitHub Actions Ubuntu CI) by two AST-audited zero-float pure-stdlib Python scripts, while $22$ theorems---including the Hamming-ball cap, Zero-Covering inequality, all $172$ Case-2 multiset inequalities, and all six finite-$n$ thresholds---are formally proved in Lean~4.31.0 (zero \texttt{sorry}, standard axioms only).
 \end{abstract}
 
 \section{Introduction and Main Results}
 
-Let $Q_n = \{0,1\}^n$ be the $n$-dimensional hypercube. For a fixed integer $d \ge 1$ and $n \ge d$, a subset $A \subseteq Q_n$ is \emph{$Q_d$-free} if it contains no $d$-dimensional subcube $Q_d \subseteq Q_n$; equivalently, its complement $T = Q_n \setminus A$ is a \emph{$Q_d$-vertex transversal} hitting every $Q_d$-subcube of $Q_n$. Viewing the vertices of $T$ as rows of a $|T| \times n$ binary matrix, $T$ hits every $Q_d$-subcube if and only if every $(n - d)$-tuple of columns contains all $2^{n-d}$ binary patterns—precisely a binary covering array of strength $t = n - d$ on $n$ factors (Colbourn~\cite{Colbourn2004,CKRS2010}). Thus
+Let $Q_n = \{0,1\}^n$ be the $n$-dimensional hypercube. For a fixed integer $d \ge 1$ and $n \ge d$, a subset $A \subseteq Q_n$ is \emph{$Q_d$-free} if it contains no $d$-dimensional subcube $Q_d \subseteq Q_n$; equivalently, its complement $T = Q_n \setminus A$ is a \emph{$Q_d$-vertex transversal} hitting every $Q_d$-subcube of $Q_n$ (Johnson--Talbot~\cite{JohnsonTalbot2010}). Viewing the vertices of $T$ as rows of a $|T| \times n$ binary matrix, $T$ hits every $Q_d$-subcube if and only if every $(n - d)$-tuple of columns contains all $2^{n-d}$ binary patterns---precisely a binary covering array of strength $t = n - d$ on $n$ factors (Colbourn~\cite{Colbourn2004,CKRS2010}). Thus
 \[
 g(n, d) \;:=\; 2^n - \exv(Q_n, Q_d) \;=\; \CAN(n - d, n, 2).
 \]
@@ -65,10 +65,10 @@ By standard subcube averaging, $g(n, d)/2^n$ is monotonically non-decreasing in 
 
 For decades, a folklore conjecture asserted $\gamma_d = \frac{1}{d+1}$ (achieved by deleting every $(d+1)$-st Hamming layer, and known to hold for $d \in \{1, 2\}$). In a landmark breakthrough, Ellis, Ivan, and Leader~\cite{EllisIvanLeader2024,EllisIvanLeader2025} disproved this conjecture for all $d \ge 6$ via daisy hypergraphs, leaving $d \in \{3, 4, 5\}$ as the \emph{only three open dimensions}. On the lower-bound side for $d = 5$, Alon, Krech, and Szab\'o~\cite{AlonKrechSzabo2007} proved $\gamma_5 \ge \frac{\log_2 7}{128} \approx 0.021932$; deleting at least one vertex per $Q_5$ gives $\gamma_5 \ge 1/32 = 0.03125$; and subcube monotonicity from the exact binary covering array value $\CAN(2,7,2) = 6$ (Kleitman--Spencer~\cite{KleitmanSpencer1973}, Katona~\cite{Katona1973}; equally $\CAN(3,8,2) = 12$) yields $\gamma_5 \ge 6/128 = 3/64 = 0.046875$. Moreover, constructive upper bounds in covering array tables~\cite{CKRS2010} give $\CAN(5,10,2)/2^{10} \le 56/1024 = 7/128 = 0.0546875$, $\CAN(6,11,2)/2^{11} \le 112/2048 = 7/128$, and $\CAN(7,12,2)/2^{12} \le 264/4096 = 33/512 = 0.064453125$, capping any monotonicity lower bound obtainable from $n \le 12$ at $33/512$.
 
-Building on hypercube flag algebras (Razborov~\cite{Razborov2007}, Baber~\cite{Baber2012}) and our companion full-$Q_5$ certifications for $d = 3$~\cite{Eriksson2026Q3Vertex} and $d = 4$~\cite{Eriksson2026Q4Vertex}, we resolve the computational barrier at $d = 5$ by introducing three exact combinatorial reductions for Case-2 colorings on $Q_5$, completing a certified full-flag-algebra trilogy across all three open Ellis--Ivan--Leader dimensions.
+Building on hypercube flag algebras (Razborov~\cite{Razborov2007}, Baber~\cite{Baber2012}) and our companion full-$Q_5$ preprints for $d = 3$~\cite{Eriksson2026Q3Vertex} and $d = 4$~\cite{Eriksson2026Q4Vertex}, we resolve the new structural barrier at $d = 5$: whereas for $d \in \{3, 4\}$ the full $16$-vertex facet \texttt{0xFFFF} is forbidden and an uncoupled two-tier opposite-face pigeonhole bound suffices, for $d = 5$ the mask \texttt{0xFFFF} is permitted as a $Q_4$-facet of a $Q_5$-free coloring, causing uncoupled Case-2 bounds to stall near $\gamma_5 \approx 0.076$. Introducing three exact combinatorial reductions on $Q_5$ breaks cleanly past $2/25 = 0.08$.
 
 \begin{theorem}[Certified Full-$Q_5$ Bound for $\pi_v(Q_5)$ and $\gamma_5$]\label{thm:main}
-Subject to the exact integer Gram certificate \texttt{certs/cert\_q5\_vertex\_q5.json} (Sections~\ref{sec:spec}--\ref{sec:verify}), for every integer $n \ge 5$,
+Subject to the exact integer Gram certificate \texttt{certs/cert\_q5\_vertex\_q5.json} (Sections~\ref{sec:spec}--\ref{sec:audit}), for every integer $n \ge 5$,
 \begin{equation}\label{eq:finite-n}
 \pi_v(Q_n, Q_5) \;\le\; \lambda_0 + \frac{4n - 6}{(n - 2)(n - 3)}\, K_{02} + \frac{K_{12}}{n - 2} + \frac{K_{23}}{n - 3} + \frac{K_{34}}{n - 4},
 \end{equation}
@@ -98,7 +98,7 @@ For every $n \ge 5$, the explicit lower bound $g(n, 5)/2^n = \CAN(n - 5, n, 2)/2
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Complete certified full-$Q_5$ flag-algebra trilogy across all three open Ellis--Ivan--Leader dimensions $d \in \{3, 4, 5\}$ ($\gamma_d \le 1/(d+1)$).}
+\caption{Certified full-$Q_5$ flag-algebra bounds across all three open Ellis--Ivan--Leader dimensions $d \in \{3, 4, 5\}$ ($\gamma_d \le 1/(d+1)$); entries for $d \in \{3, 4\}$ are from our companion AIRR.SCIENCE preprints~\cite{Eriksson2026Q3Vertex,Eriksson2026Q4Vertex}.}
 \label{tab:trilogy}
 \begin{tabular}{@{}lllll@{}}
 \toprule
@@ -114,7 +114,7 @@ $d = 5$ & $1/6 = 0.1667$ & $3/64 = 0.046875^\dagger$ & $\ge 0.080462855 > 2/25$ 
 
 \section{Exact Combinatorial Reductions on \texorpdfstring{$Q_5$}{Q5}}
 
-A naive opposite-face pigeonhole reduction on $Q_5$ for $Q_5$-free vertex subsets suffers from a severe slack bottleneck: because the full $16$-vertex $Q_4$ (\texttt{0xFFFF}) is permitted as a facet of a $Q_5$-free coloring, uncoupled Case-2 tail inequalities pair dense $S_{\mathrm{flag}}$ facets ($|F| \in \{13, 14, 15, 16\}$) against worst-case $\mathrm{Out}$ facets regardless of total vertex count, stalling $\gamma_5$ around $0.076$. We eliminate this bottleneck with three exact, Lean-verified combinatorial lemmas on $Q_5$.
+A naive opposite-face pigeonhole reduction on $Q_5$ for $Q_5$-free vertex subsets suffers from a severe slack bottleneck: because the full $16$-vertex $Q_4$ (\texttt{0xFFFF}) is permitted as a facet of a $Q_5$-free coloring, uncoupled Case-2 tail inequalities pair dense $S_{\mathrm{flag}}$ facets ($|F| \in \{13, 14, 15, 16\}$) against worst-case $\mathrm{Out}$ facets regardless of total vertex count, stalling $\gamma_5$ around $0.076$. We eliminate this bottleneck with four exact combinatorial lemmas on $Q_5$ (the first three formally proved in Lean~4).
 
 \begin{lemma}[Exact Opposite-Pair Vertex Partition; Lean: \texttt{opposite\_pair\_vertex\_sum}]\label{lem:opp-sum}
 Let $G_5 \subseteq Q_5$ have cardinality $V := |G_5| \in \{0, \dots, 31\}$. For every coordinate $a \in \{0, 1, 2, 3, 4\}$, the opposite $Q_4$-facets $F_a^0 := \{v \in G_5 : v_a = 0\}$ and $F_a^1 := \{v \in G_5 : v_a = 1\}$ partition $G_5$, so $|F_a^0| + |F_a^1| = V$.
@@ -133,7 +133,7 @@ where $|z'|$ denotes the Hamming weight of $z'$. Since $Q_5$ contains exactly $1
 \[
 35 \;\le\; 3|Z'| + 2 \cdot 1 + 5 \;=\; 3|Z| + 7.
 \]
-Thus $3|Z| \ge 28$, so $|Z| \ge 10$ and $V = 32 - |Z| \le 22$.
+Thus $3|Z| \ge 28$, so $|Z| \ge 10$ and $V = 32 - |Z| \le 22$. (This bound is sharp: taking the Hamming ball $\{z : |z| \le 1\}$ together with $4$ weight-$2$ vertices gives $|Z| = 10$ and $7$ zeros in every $x_c = 0$ facet.)
 \end{proof}
 
 \begin{lemma}[Pure-$S_{\mathrm{flag}}$ Zero-Covering Inequality; Lean: \texttt{zero\_covering\_q5}]\label{lem:zero-cover}
@@ -144,27 +144,35 @@ Let $G_5 \subseteq Q_5$ have $V = |G_5|$ ones ($|Z| = 32 - V$ zeros). Let $F_{c_
 \end{lemma}
 
 \begin{proof}
-Every zero $z \in Z$ either lies in at least one facet $F_{c_a}^{b_a}$ (contributing to the union bound $\sum_{a=1}^r |Z \cap F_{c_a}^{b_a}| = \sum_{a=1}^r (16 - p_a)$), or satisfies $z_{c_a} = 1 - b_a$ for all $a = 1, \dots, r$. Restricting to the $5 - r$ remaining coordinates injects the uncovered zeros into $\{0, 1\}^{5-r}$, so at most $2^{5-r}$ zeros are uncovered. Summing the covered and uncovered counts gives $|Z| \le \sum_{a=1}^r (16 - p_a) + 2^{5-r}$.
+Every zero $z \in Z$ either lies in at least one facet $F_{c_a}^{b_a}$ (contributing to the union bound $\sum_{a=1}^r |Z \cap F_{c_a}^{b_a}| = \sum_{a=1}^r (16 - p_a)$), or satisfies $z_{c_a} = 1 - b_a$ for all $a = 1, \dots, r$. Applying the coordinate-flip involution $z \mapsto z \oplus b$ maps the uncovered zeros injectively into $\{u \in Q_5 : u_{c_a} = 1 \;\forall a\}$, which has exact cardinality $2^{5 - r}$. Summing the covered and uncovered counts gives $|Z| \le \sum_{a=1}^r (16 - p_a) + 2^{5-r}$.
+\end{proof}
+
+\begin{lemma}[Case-1 $\Stab(c_0)$-Orbit Cover Surjectivity]\label{lem:case1-surj}
+Let $S_{\mathrm{enum}} \subseteq \mathcal{C}_4$ be any set of $\Aut(Q_4)$-orbits of $Q_4$ vertex subsets, and let $G_5 \in \{0,1\}^{32} \setminus \{\mathbf{1}\}$ be any $Q_5$-free subset possessing at least one coordinate $a \in \{0, \dots, 4\}$ such that both opposite $Q_4$-facets $F_a^0, F_a^1$ have $\Aut(Q_4)$-class IDs in $S_{\mathrm{enum}}$. Then there exists $\gamma \in \Aut(Q_5)$ mapping $G_5$ to a facet pair $(c_0, c_1')$ along coordinate $4$ satisfying: (i)~$c_0$ is the canonical minimum-mask representative of some class in $S_{\mathrm{enum}}$; (ii)~$\mathrm{cid}(c_0) \le \mathrm{cid}(c_1')$ with $\mathrm{cid}(c_1') \in S_{\mathrm{enum}}$; (iii)~$c_1'$ is the minimum integer mask in its $\Stab_{\Aut(Q_4)}(c_0)$-orbit; and (iv)~$(c_0, c_1') \neq (65{,}535, 65{,}535)$.
+\end{lemma}
+
+\begin{proof}
+First apply the coordinate transposition swapping coordinate $a$ with coordinate $4$; the facets along coordinate $4$ are now $(F_a^0, F_a^1)$, both in $S_{\mathrm{enum}}$. If $\mathrm{cid}(F_a^0) > \mathrm{cid}(F_a^1)$, flip coordinate $4$ so that $\mathrm{cid}(F^0) \le \mathrm{cid}(F^1)$. Next choose $\sigma \in \Aut(Q_4)$ such that $\sigma(F^0) = c_0$ is the canonical minimum-mask representative of $\mathrm{cid}(F^0)$, and apply $\sigma$ identically on coordinates $\{0,1,2,3\}$ to both facets (an element of $\Aut(Q_5)$ fixing coordinate $4$), obtaining $(c_0, c_1)$ with $c_1 = \sigma(F^1)$ and $\mathrm{cid}(c_1) = \mathrm{cid}(F^1) \ge \mathrm{cid}(c_0)$. Finally choose $\tau \in \Stab_{\Aut(Q_4)}(c_0)$ minimizing $\tau(c_1)$ as a $16$-bit integer and apply $\tau$ identically on coordinates $\{0,1,2,3\}$ to both facets, yielding $(c_0, c_1') = (\tau(c_0), \tau(c_1))$ with $\mathrm{cid}(c_1') = \mathrm{cid}(c_1) \in S_{\mathrm{enum}}$. Since $\gamma \in \Aut(Q_5)$ preserves $|G_5| < 32$, we cannot have $c_0 = c_1' = 65{,}535$.
 \end{proof}
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
   box/.style={draw=black!75, rounded corners=3pt, minimum height=0.85cm, align=center, font=\footnotesize, fill=blue!5, inner sep=5pt},
-  casebox/.style={draw=black!75, rounded corners=3pt, minimum height=1.15cm, align=center, font=\footnotesize, fill=green!6, inner sep=5pt},
+  casebox/.style={draw=black!75, rounded corners=3pt, minimum height=1.25cm, align=center, font=\footnotesize, fill=green!6, inner sep=5pt},
   resbox/.style={draw=blue!70!black, thick, rounded corners=3pt, minimum height=1.0cm, align=center, font=\footnotesize\bfseries, fill=blue!10, inner sep=6pt},
   arr/.style={-{Stealth[length=5pt]}, thick, black!75}
 ]
-  \node[box, text width=6.4cm] (top) {Any $Q_5$-free vertex subset $G_5 \in \{0,1\}^{32} \setminus \{\mathbf{1}\}$\\$10$ $Q_4$-facets in $5$ opposite pairs ($|F_a^0| + |F_a^1| = V$)};
-  \node[casebox, text width=5.4cm] (c1) at (-3.15,-2.0) {\textbf{Case 1:} $\exists$ opposite pair in $S_{\mathrm{enum}}$\\$\Stab(c_0)$-orbit cover: $498{,}762$ reps\\($1{,}815{,}486$ valid pairs, $0$ omitted)\\Exact integer $\Psi(G_5) \le \lambda_0$};
-  \node[casebox, text width=5.4cm] (c2) at (3.15,-2.0) {\textbf{Case 2:} No opposite pair in $S_{\mathrm{enum}}$\\$\mathrm{Out} \subseteq \{|c| \le 9\} \Rightarrow$ Hamming-Ball $V \le 22$\\$V$-Coupled Pairs + Pure-$S_{\mathrm{flag}}$ Zero-Covering\\$172$ multiset configs (Lean~4) $< \lambda_0$};
-  \node[resbox, text width=11.0cm] (bot) at (0,-4.45) {Certified Asymptotic Bounds ($n \to \infty$, plus explicit finite-$n$ bounds $\forall n \ge 5$):\\[2pt]
+  \node[box, text width=7.0cm] (top) {Any $Q_5$-free vertex subset $G_5 \in \{0,1\}^{32} \setminus \{\mathbf{1}\}$\\$10$ $Q_4$-facets in $5$ opposite pairs ($|F_a^0| + |F_a^1| = V$)};
+  \node[casebox, text width=5.5cm] (c1) at (-3.25,-2.55) {\textbf{Case 1:} $\exists$ opposite pair in $S_{\mathrm{enum}}$\\$\Stab(c_0)$-orbit cover (Lem.~\ref{lem:case1-surj}):\\$498{,}762$ reps ($1{,}815{,}486$ valid pairs, $0$ omitted)\\Exact integer $\Psi(G_5) \le \lambda_0$};
+  \node[casebox, text width=5.5cm] (c2) at (3.25,-2.55) {\textbf{Case 2:} No opposite pair in $S_{\mathrm{enum}}$\\$\mathrm{Out} \subseteq \{|c| \le 9\} \Rightarrow$ Hamming-Ball $V \le 22$\\$V$-Coupled Pairs + Pure-$S_{\mathrm{flag}}$ Zero-Covering\\$172$ multiset configs (Lean~4) $< \lambda_0$};
+  \node[resbox, text width=11.4cm] (bot) at (0,-5.25) {Certified Asymptotic Bounds ($n \to \infty$, plus explicit finite-$n$ bounds $\forall n \ge 5$):\\[2pt]
   $\lim_{n\to\infty}\pi_v(Q_n, Q_5) \le \frac{183{,}907{,}429}{200{,}000{,}000} < \frac{23}{25}$,\qquad $\gamma_5 \ge \frac{16{,}092{,}571}{200{,}000{,}000} > \frac{2}{25}$};
 
-  \draw[arr] (top.south) -- ++(0,-0.32) -| (c1.north);
-  \draw[arr] (top.south) -- ++(0,-0.32) -| (c2.north);
-  \draw[arr] (c1.south) |- ($(bot.north)+(0,0.34)$) -- (bot.north);
-  \draw[arr] (c2.south) |- ($(bot.north)+(0,0.34)$) -- (bot.north);
+  \draw[arr] (top.south) -- ++(0,-0.45) -| (c1.north);
+  \draw[arr] (top.south) -- ++(0,-0.45) -| (c2.north);
+  \draw[arr] (c1.south) |- ($(bot.north)+(0,0.45)$) -- (bot.north);
+  \draw[arr] (c2.south) |- ($(bot.north)+(0,0.45)$) -- (bot.north);
 \end{tikzpicture}
 \caption{Full-$Q_5$ Hamming-Ball, Vertex-Count Coupled, and Zero-Covering certification pipeline for $\pi_v(Q_5)$ and $\gamma_5$.}
 \label{fig:pipeline}
@@ -172,7 +180,7 @@ Every zero $z \in Z$ either lies in at least one facet $F_{c_a}^{b_a}$ (contribu
 
 \section{Bit-Level Specification and Proof of Theorem~\ref{thm:main}}\label{sec:spec}
 
-A vertex subset $H \subseteq Q_d$ ($d \in \{3, 4, 5\}$) is encoded as the $2^d$-bit integer mask $c = \sum_{v \in H} 2^v$. An automorphism $\sigma = (\mathrm{mask}, \pi) \in \Aut(Q_d)$ acts on vertices by $\sigma(v) = \mathrm{mask} \oplus \sum_{i=0}^{d-1} ((v \gg \pi(i)) \mathbin{\&} 1)\, 2^i$. All $65{,}536$ subsets of $Q_4$ partition under $\Aut(Q_4)$ (order $384$) into exactly $402$ orbits (verified by Burnside's lemma: $154{,}368 / 384 = 402$, including the full all-$1$s mask $65{,}535$ as class $401$), canonically represented by their minimum integer mask $c_{\mathrm{rep}}$ indexed $0, \dots, 401$ in increasing order. All $256$ subsets of $Q_3$ partition under $\Aut(Q_3)$ (order $48$) into $14$ orbits with canonical representatives $\tau_0, \dots, \tau_{13}$ and stabilizers $\Stab(\tau_t)$ of orders dividing $48$.
+A vertex subset $H \subseteq Q_d$ ($d \in \{3, 4, 5\}$) is encoded as the $2^d$-bit integer mask $c = \sum_{v \in H} 2^v$. An automorphism $\sigma = (\mathrm{mask}, \pi) \in \Aut(Q_d)$ acts on vertices by $\sigma(v) = \mathrm{mask} \oplus \sum_{i=0}^{d-1} ((v \gg \pi(i)) \mathbin{\&} 1)\, 2^i$. Under $\Aut(Q_4)$ (order $384$), all $65{,}536$ subsets of $Q_4$ partition into exactly $402$ orbits (Burnside check: $154{,}368 / 384 = 402$, with the full mask \texttt{0xFFFF} $= 65{,}535$ as class $401$), canonically represented by their minimum integer masks indexed $0, \dots, 401$ in increasing order. Under $\Aut(Q_3)$ (order $48$), all $256$ subsets of $Q_3$ partition into exactly $22$ orbits (Burnside check: $1{,}056 / 48 = 22$, with popcount breakdown $1 + 1 + 3 + 3 + 6 + 3 + 3 + 1 + 1 = 22$), canonically represented by their minimum integer masks $\tau_0, \dots, \tau_{21}$ in increasing order with stabilizers $\Stab(\tau_t)$ of orders dividing $48$.
 
 \paragraph{Canonical Three-Tier Partition of $\mathcal{C}_4$.}
 Define the three disjoint tiers of the $402$ $Q_4$-classes purely by popcount and orbit size (zero ad-hoc cherry-picking):
@@ -182,31 +190,74 @@ S_{\mathrm{enum}} &\;:=\; \{c \in \mathcal{C}_4 : |c| \ge 10 \;\text{ or }\; |\O
 S_{\mathrm{mid}} &\;:=\; S_{\mathrm{enum}} \setminus S_{\mathrm{flag}} \quad (170\text{ classes}), \qquad
 \mathrm{Out} \;:=\; \mathcal{C}_4 \setminus S_{\mathrm{enum}} \quad (220\text{ classes}).
 \end{align*}
-Crucially, every class in $\mathrm{Out}$ satisfies $|c| \le 9$ (in fact $|c| \in \{3, \dots, 9\}$, since every class with $|c| \le 2$ has $|\Orb(c)| \le 48 \le 64$ and lies in $S_{\mathrm{mid}}$), so Lemma~\ref{lem:hamming} applies to every Case-2 coloring!
+Crucially, every class in $\mathrm{Out}$ satisfies $|c| \in \{3, \dots, 9\}$ (since every class with $|c| \le 2$ has $|\Orb(c)| \le 48 \le 64$ and lies in $S_{\mathrm{mid}}$), so Lemma~\ref{lem:hamming} applies to every Case-2 coloring.
 
-\paragraph{Strictly $\Aut(Q_4)$-Invariant $Q_4$-Level Blocks.}
-We use all $11$ strictly $\Aut(Q_4)$-invariant vertex flag-algebra blocks on $Q_4$: $(0, 2)$ ($2$ vertex types, $n_f = 8$), $(1, 2)$ ($3$ edge types, $n_f = 4$), and $(2, 3)$ ($6$ square types including all-$1$s, $n_f = 16$). For each block $(s, m, t)$, we sum over all $384$ ordered coordinate choices $(v_0, \mathbf{c}_S, \mathbf{c}_A, \mathbf{c}_B)$ where $v_0 \in \{0,\dots,15\}$ and $(\mathbf{c}_S, \mathbf{c}_A, \mathbf{c}_B)$ are disjoint ordered tuples of lengths $(s, m-s, m-s)$ in $\{0, 1, 2, 3\}$ (using ordered permutations, never unordered combinations, to guarantee strict $\Aut(Q_4)$-invariance). Storing every PSD matrix as an exact integer Gram factor $R_b \in \ZZ^{r_b \times n_f}$ at scale $S = 10^4$ ($D = S^2 = 10^8$, $Q_b = D^{-1} R_b^\top R_b \succeq 0$) and symmetrizing $\frac{1}{2}(Q_b[f_A, f_B] + Q_b[f_B, f_A])$ gives exact common denominator $L_4 D = 768 D = 7.68 \times 10^{10}$ for the strictly $\Aut(Q_4)$-invariant facet potential
+\paragraph{Exact Bit-Level Definition and Algebraic $\Aut(Q_4)$-Invariance of $B_4(H)$.}
+We use all $11$ vertex flag-algebra blocks on $Q_4$, grouped into three families $(s, m) \in \{(0, 2), (1, 2), (2, 3)\}$ with $n_s := 2^s$, $n_m := 2^m$, and $n_f := 2^{n_m - n_s}$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item $(s, m) = (0, 2)$ ($n_s = 1, n_m = 4, n_f = 8$): $2$ vertex root masks $t \in \{0, 1\}$;
+\item $(s, m) = (1, 2)$ ($n_s = 2, n_m = 4, n_f = 4$): $3$ canonical ordered edge root masks $t \in \{0, 1, 3\}$;
+\item $(s, m) = (2, 3)$ ($n_s = 4, n_m = 8, n_f = 16$): $6$ canonical ordered square root masks $t \in \{0, 1, 3, 6, 7, 15\}$.
+\end{itemize}
+For each family $(s, m)$, define the set $\Theta_{s,m}$ of all $384$ ordered coordinate frames
 \[
-B_4(H) \;:=\; \frac{|H|}{16} + \frac{1}{768\, D} \sum_{b=1}^{11} \sum_{\omega \in \Omega_b(H)} \bigl(Q_b^{\mathrm{int}}[f_A, f_B] + Q_b^{\mathrm{int}}[f_B, f_A]\bigr).
+\omega \;=\; (v_0, \mathbf{c}_S, \mathbf{c}_A, \mathbf{c}_B),
 \]
+where $v_0 \in \{0, \dots, 15\}$ and $(\mathbf{c}_S, \mathbf{c}_A, \mathbf{c}_B)$ are disjoint ordered tuples of lengths $(s, m - s, m - s)$ in $\{0, 1, 2, 3\}$ (note $|\Theta_{s,m}| = 16 \cdot 4!/(4 - 2m + s)! = 384$ for all three families). Each frame $\omega \in \Theta_{s,m}$ determines ordered vertex tuples $v_S(\omega)_b := v_0 \oplus \bigoplus_{j=0}^{s-1} b_j\, 2^{c_{S,j}}$ ($0 \le b < n_s$), and similarly $v_A(\omega)_b, v_B(\omega)_b$ ($0 \le b < n_m$) using the concatenated coordinate lists $\mathbf{c}_S \Vert \mathbf{c}_A$ and $\mathbf{c}_S \Vert \mathbf{c}_B$. For any $H \subseteq Q_4$, define its exact $n_s$-bit root mask and $(n_m - n_s)$-bit external flag indices:
+\begin{align*}
+r(\omega; H) &\;:=\; \sum_{b=0}^{n_s - 1} \mathbf{1}_{v_S(\omega)_b \in H}\, 2^b, \\
+f_A(\omega; H) &\;:=\; \sum_{b=n_s}^{n_m - 1} \mathbf{1}_{v_A(\omega)_b \in H}\, 2^{b - n_s}, \qquad
+f_B(\omega; H) \;:=\; \sum_{b=n_s}^{n_m - 1} \mathbf{1}_{v_B(\omega)_b \in H}\, 2^{b - n_s}.
+\end{align*}
+For each block $b = (s, m, t)$, the matching frame set is explicitly
+\[
+\Omega_b(H) \;:=\; \bigl\{\omega \in \Theta_{s,m} : r(\omega; H) = t\bigr\}.
+\]
+Storing each PSD matrix as an exact integer Gram factor $R_b \in \ZZ^{r_b \times n_f}$ at scale $S = 10^4$ ($D = S^2 = 10^8$, $Q_b^{\mathrm{int}} := R_b^\top R_b$, $Q_b := D^{-1} Q_b^{\mathrm{int}} \succeq 0$) and writing the symmetrized pair $\frac{1}{2}(Q_b[f_A, f_B] + Q_b[f_B, f_A])$ (which equals $Q_b[f_A, f_B]$ since $Q_b$ is symmetric, keeping $L_4 = 2 \cdot 384 = 768$ and $L_5 = 10 L_4 = 7{,}680$ uniform with our companion certificates~\cite{Eriksson2026Q3Vertex,Eriksson2026Q4Vertex}) yields the facet potential
+\begin{equation}\label{eq:b4}
+B_4(H) \;:=\; \frac{|H|}{16} + \frac{1}{768\, D} \sum_{b=1}^{11} \sum_{\omega \in \Omega_b(H)} \bigl(Q_b^{\mathrm{int}}[f_A(\omega; H), f_B(\omega; H)] + Q_b^{\mathrm{int}}[f_B(\omega; H), f_A(\omega; H)]\bigr).
+\end{equation}
+
+\begin{proposition}[Strict Algebraic $\Aut(Q_4)$-Invariance of $B_4$]\label{prop:aut4}
+For every individual block $b = (s, m, t)$, the sum $\sum_{\omega \in \Omega_b(H)} Q_b[f_A(\omega; H), f_B(\omega; H)]$ is strictly invariant under all $384$ automorphisms $\sigma \in \Aut(Q_4)$; hence $B_4(\sigma(H)) = B_4(H)$ for all $\sigma \in \Aut(Q_4)$ and $H \subseteq Q_4$.
+\end{proposition}
+
+\begin{proof}
+Write $\sigma = (\mathrm{mask}, \pi) \in \Aut(Q_4)$. Define its action on $\Theta_{s,m}$ by $\sigma \cdot (v_0, \mathbf{c}_S, \mathbf{c}_A, \mathbf{c}_B) := (\sigma(v_0), \pi^{-1}(\mathbf{c}_S), \pi^{-1}(\mathbf{c}_A), \pi^{-1}(\mathbf{c}_B))$. Because $\sigma(v \oplus 2^c) = \sigma(v) \oplus 2^{\pi^{-1}(c)}$ for every $v \in Q_4$ and $c \in \{0,1,2,3\}$, this action is a bijection on $\Theta_{s,m}$ satisfying $v_S(\sigma \cdot \omega)_b = \sigma(v_S(\omega)_b)$, $v_A(\sigma \cdot \omega)_b = \sigma(v_A(\omega)_b)$, and $v_B(\sigma \cdot \omega)_b = \sigma(v_B(\omega)_b)$ for every bit index $b$. Consequently $r(\sigma \cdot \omega; \sigma(H)) = r(\omega; H)$, $f_A(\sigma \cdot \omega; \sigma(H)) = f_A(\omega; H)$, and $f_B(\sigma \cdot \omega; \sigma(H)) = f_B(\omega; H)$, so $\omega \mapsto \sigma \cdot \omega$ bijects $\Omega_b(H)$ onto $\Omega_b(\sigma(H))$ preserving $(f_A, f_B)$ termwise.
+\end{proof}
 
 \paragraph{Strictly $\Aut(Q_5)$-Invariant $Q_3 \to Q_4$ Blocks on $Q_5$.}
-For each $Q_3$-type $\tau_t$, let $W_t := \{w \in \{0,\dots,255\} : \mathrm{cid}(\tau_t \mid (w \ll 8)) \in S_{\mathrm{flag}}\}$ be the set of $8$-bit parallel-$Q_3$ wing masks whose assembled $Q_4$ lies in $S_{\mathrm{flag}}$; we set $Q_t^{(3)} := 0$ whenever $|W_t| \le 1$, leaving $5$ active blocks of dimensions $9, 9, 9, 37, 93$. Since $\Stab(\tau_t)$ acts on $W_t$ preserving the $Q_4$-isomorphism class, choosing any $\phi \in \Aut(Q_3)$ mapping a $Q_3$-subcube $C \subset Q_5$ to $\tau_t$ and averaging $Q_t^{(3)} = D^{-1}(R_t^{(3)})^\top R_t^{(3)}$ (which is symmetric) over $\Stab(\tau_t)$ gives
+For each of the $22$ $Q_3$-types $\tau_t$ ($t \in \{0, \dots, 21\}$), let $W_t := \{w \in \{0,\dots,255\} : \mathrm{cid}(\tau_t \mid (w \ll 8)) \in S_{\mathrm{flag}}\}$ be the set of $8$-bit parallel-$Q_3$ wing masks whose assembled $Q_4$ lies in $S_{\mathrm{flag}}$. Exactly $5$ types have $|W_t| \ge 2$: $t \in \{15, 18, 19, 20, 21\}$ (canonical masks \texttt{0x3F}, \texttt{0x6F}, \texttt{0x7E}, \texttt{0x7F}, \texttt{0xFF} of popcounts $6, 6, 6, 7, 8$, stabilizers of orders $4, 4, 12, 6, 48$, and $|W_t| = 9, 9, 9, 37, 93$; all other $17$ types have $|W_t| \le 1$ and $Q_t^{(3)} := 0$). Because $\Stab(\tau_t) \le \Aut(Q_3)$ acts on $W_t$ by permuting the $8$ wing vertices while preserving the $Q_4$-isomorphism class, choosing any $\phi \in \Aut(Q_3)$ mapping a $Q_3$-subcube $C \subset Q_5$ to $\tau_t$ and averaging $Q_t^{(3)} = D^{-1}(R_t^{(3)})^\top R_t^{(3)} \succeq 0$ over $\Stab(\tau_t)$ gives
 \[
-\overline{Q}_t^{(3)}[w_A, w_B] \;:=\; \frac{1}{|\Stab(\tau_t)|} \sum_{\sigma \in \Stab(\tau_t)} Q_t^{(3)}[\sigma(w_A), \sigma(w_B)],
+\overline{Q}_t^{(3)}[w_A, w_B] \;:=\; \frac{1}{|\Stab(\tau_t)|} \sum_{\sigma \in \Stab(\tau_t)} Q_t^{(3)}[\sigma(w_A), \sigma(w_B)].
 \]
-which is PSD, symmetric, and independent of $\phi$ and the ordering of the two intersecting $Q_4$-facets $\{C \cup A, C \cup B\}$ containing $C$. Summing over all $40$ $Q_3$-subcubes of $Q_5$ has denominator $40\,|\Stab(\tau_t)| \mid 1{,}920 \mid 7{,}680 = L_5 = 10 L_4$, giving the strictly $\Aut(Q_5)$-invariant $Q_5$-level functional
+In matrix form, $\overline{Q}_t^{(3)} = |\Stab(\tau_t)|^{-1} \sum_{\sigma \in \Stab(\tau_t)} P_\sigma^\top Q_t^{(3)} P_\sigma$, where $P_\sigma$ is the permutation matrix of $\sigma$ on $W_t$. Therefore $\overline{Q}_t^{(3)}$ is symmetric, PSD, independent of the choice of isomorphism $\phi$ (any other $\phi' = \sigma_0 \circ \phi$ with $\sigma_0 \in \Stab(\tau_t)$ merely permutes the group sum), and satisfies the exact diagonal bound
+\begin{equation}\label{eq:k34}
+\overline{Q}_t^{(3)}[w, w] \;=\; \frac{1}{|\Stab(\tau_t)|} \sum_{\sigma \in \Stab(\tau_t)} Q_t^{(3)}[\sigma(w), \sigma(w)] \;\le\; \max_{w' \in W_t} Q_t^{(3)}[w', w'] \;\le\; K_{34},
+\end{equation}
+where $K_{34} := \max_{t,\, w} Q_t^{(3)}[w, w] = 72{,}634{,}586 / D$ is computed directly on the unaveraged integer Gram blocks. Summing over all $40$ $Q_3$-subcubes of $Q_5$ (each contained in two intersecting $Q_4$-facets $C \cup A, C \cup B$) has denominator $40\,|\Stab(\tau_t)| \mid 1{,}920 \mid 7{,}680 = L_5 = 10 L_4$, giving the strictly $\Aut(Q_5)$-invariant $Q_5$-level functional
 \begin{equation}\label{eq:psi}
 \Psi(G_5) \;:=\; \frac{1}{10} \sum_{F \text{ facet of } G_5} B_4(F) + \frac{1}{40} \sum_{C \subset G_5,\, C \cong Q_3} \mathbf{1}_{\{w_A, w_B \in W_{t(C)}\}}\,\overline{Q}_{t(C)}^{(3)}[w_A, w_B]
 \end{equation}
 with exact common denominator $L_5 D = 768 \times 10^9$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $n \ge 5$ and let $A \subseteq Q_n$ be a $Q_5$-free vertex subset. Let $K_{02}, K_{12}, K_{23}, K_{34}$ denote the maximum diagonal entries across the blocks of each family $(0,2), (1,2), (2,3), (3,4)$, respectively.
+Let $n \ge 5$ and let $A \subseteq Q_n$ be a $Q_5$-free vertex subset. Let $K_{02}, K_{12}, K_{23}, K_{34}$ denote the maximum diagonal entries across the raw Gram blocks of families $(0,2), (1,2), (2,3), (3,4)$, respectively.
 
 \medskip\noindent
 \textbf{Part (A): Finite-$n$ Flag-Algebra Positivity.}
-By \texttt{gram\_abs\_entry\_le\_diag\_max}, every Gram matrix $Q = D^{-1} R^\top R \succeq 0$ satisfies $|Q[i,j]| \le \max_r Q[r,r]$. For the one-step families $(1,2)$, $(2,3)$, and $(3,4)$ ($s \in \{1, 2, 3\}$), expanding $(\sum_a f_a)^\top Q (\sum_b f_b) \ge 0$ over the $n - s$ external directions (\texttt{offdiag\_one\_step\_lower}) and using mutual exclusivity of types at each fixed $Q_s$-root yields expectation $\ge -\frac{K_{12}}{n-2} - \frac{K_{23}}{n-3} - \frac{K_{34}}{n-4}$. For the $(0,2)$ block at a fixed vertex $v_0 \in \{0,1\}^n$, expanding $(\sum_{(i,j)\in[n]_2} f_{(i,j)})^\top Q_{02} (\sum_{(k,\ell)\in[n]_2} f_{(k,\ell)}) \ge 0$ separates $n(n-1)(n-2)(n-3)$ disjoint ordered pairs from $n(n-1)(4n-6)$ overlapping ordered pairs, each bounded in magnitude by $K_{02}$, yielding expectation $\ge -\frac{4n-6}{(n-2)(n-3)} K_{02}$. Since $\EE_{G_5}[|G_5|/32] = |A|/2^n$, we obtain
+By \texttt{gram\_abs\_entry\_le\_diag\_max}, every PSD Gram matrix $Q = D^{-1} R^\top R$ satisfies $|Q[i,j]| \le \max_r Q[r,r]$. Draw a uniformly random $Q_5$-subcube $G_5 \subset Q_n$. Its $10$ $Q_4$-facets are uniformly distributed among all $Q_4$-subcubes of $Q_n$, and its $40$ $Q_3$-subcubes are uniformly distributed among all $Q_3$-subcubes of $Q_n$ with uniformly distributed pairs of distinct external directions. Thus $\EE_{G_5}[\Psi(G_5)] = \frac{|A|}{2^n} + E_{02} + E_{12} + E_{23} + E_{34}$, where each $E_{s,m}$ is the average over all ordered root frames $(v_0, \mathbf{c}_S)$ in $Q_n$ and disjoint external tuples $(\mathbf{c}_A, \mathbf{c}_B)$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Family $(0, 2)$:} Fix a vertex $v_0 \in Q_n$. Its root bit $r(v_0; A) \in \{0, 1\}$ selects a unique block $t \in \{0, 1\}$. Let $V_2 := \{(i, j) \in \{0, \dots, n-1\}^2 : i \neq j\}$ ($|V_2| = n(n-1)$) and write $f_{(i,j)} \in \{0,\dots,7\}$ for the external flag of $(v_0, (i,j))$. By PSD-ness of $Q_{02,t}$,
+\begin{align*}
+0 &\;\le\; \sum_{(i,j) \in V_2} \sum_{(k,\ell) \in V_2} Q_{02,t}[f_{(i,j)}, f_{(k,\ell)}] \\
+&\;=\; \sum_{\{i,j\} \cap \{k,\ell\} = \emptyset} Q_{02,t}[f_{(i,j)}, f_{(k,\ell)}] + \sum_{\{i,j\} \cap \{k,\ell\} \neq \emptyset} Q_{02,t}[f_{(i,j)}, f_{(k,\ell)}].
+\end{align*}
+The first sum has $n(n-1)(n-2)(n-3)$ disjoint ordered pairs; by $(n-2)(n-3) + (4n-6) = n^2 - n = n(n-1)$, the second sum has exactly $[n(n-1)]^2 - n(n-1)(n-2)(n-3) = n(n-1)(4n-6)$ overlapping pairs, each bounded above by $K_{02}$. Dividing by $n(n-1)(n-2)(n-3)$ and averaging over $v_0 \in Q_n$ gives $E_{02} \ge -\frac{4n-6}{(n-2)(n-3)} K_{02}$.
+\item \emph{Families $(1, 2)$ and $(2, 3)$ ($s \in \{1, 2\}$):} Fix an ordered $Q_s$-root frame $(v_0, \mathbf{c}_S)$ in $Q_n$. Its ordered $n_s$-bit root mask $r(v_0, \mathbf{c}_S; A) \in \{0, \dots, 2^{n_s} - 1\}$ is uniquely determined, so at most one canonical block $t \in T_s$ matches it (non-canonical orientations contribute $0$). Whenever a block $t$ matches, there are $m_{\mathrm{ext}} = n - s \ge 3$ remaining external directions; by \texttt{offdiag\_one\_step\_lower}, the off-diagonal average over the $(n - s)(n - s - 1)$ distinct pairs of external directions is at least $-K_{s,s+1}/(n - s - 1)$. Averaging over all ordered root frames $(v_0, \mathbf{c}_S)$ (whose matching events are mutually exclusive and have total probability $\le 1$) gives $E_{12} \ge -\frac{K_{12}}{n - 2}$ and $E_{23} \ge -\frac{K_{23}}{n - 3}$.
+\item \emph{Family $(3, 4)$:} Fix an unoriented $Q_3$-subcube $C \subset Q_n$. Its $\Aut(Q_3)$-orbit $t(C) \in \{0, \dots, 21\}$ is uniquely determined (mutually exclusive across the $5$ active blocks). When $t(C)$ is active, choosing any isomorphism $\phi: C \to \tau_{t(C)}$ yields PSD symmetric $\overline{Q}_{t(C)}^{(3)}$ with diagonal entries $\le K_{34}$ by~\eqref{eq:k34} (setting zero rows/columns for external directions whose wing $w \notin W_{t(C)}$ preserves PSD-ness and diagonal maxima). Applying \texttt{offdiag\_one\_step\_lower} over the $n - 3 \ge 2$ external directions yields $E_{34} \ge -\frac{K_{34}}{n - 4}$.
+\end{itemize}
+Combining all four terms establishes
 \[
 \EE_{G_5}[\Psi(G_5)] \;\ge\; \frac{|A|}{2^n} - \frac{4n-6}{(n-2)(n-3)} K_{02} - \frac{K_{12}}{n-2} - \frac{K_{23}}{n-3} - \frac{K_{34}}{n-4}.
 \]
@@ -215,8 +266,8 @@ By \texttt{gram\_abs\_entry\_le\_diag\_max}, every Gram matrix $Q = D^{-1} R^\to
 \textbf{Part (B): Pointwise Bound $\Psi(G_5) \le \lambda_0$ on All $Q_5$-Free Subsets.}
 Every $Q_5$-free coloring $G_5 \in \{0,1\}^{32} \setminus \{\mathbf{1}\}$ falls into one of two exhaustive cases:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item \emph{Case 1 ($G_5$ has an opposite pair of $Q_4$-facets both in $S_{\mathrm{enum}}$):} Swapping that coordinate to coordinate $4$, flipping bit $4$ if needed so $\mathrm{cid}(F_4^0) \le \mathrm{cid}(F_4^1)$, mapping $F_4^0$ to its canonical representative $c_0$ via $\Aut(Q_4)$ applied simultaneously to $(F_4^0, F_4^1)$, and reducing $F_4^1$ modulo $\Stab_{\Aut(Q_4)}(c_0)$ yields a surjective $\Stab(c_0)$-orbit cover of all Case-1 $Q_5$-free colorings (excluding only $(65{,}535, 65{,}535)$). By $\Aut(Q_5)$-invariance of $\Psi$, exact integer evaluation over all $498{,}762$ representatives (covering all $1{,}815{,}486$ valid pairs with $0$ omitted) certifies $\max_{\text{Case 1}} \Psi(G_5) = 706{,}204{,}527{,}360 / (768 \times 10^9) = \lambda_0$.
-\item \emph{Case 2 (no opposite pair of $Q_4$-facets lies in $S_{\mathrm{enum}}$):} Every one of the $5$ opposite pairs contains at least one facet in $\mathrm{Out} \subseteq \{|c| \le 9\}$, so Lemma~\ref{lem:hamming} forces $V = |G_5| \le 22$. Let $m_f, m_e, m_o$ ($m_f + m_e + m_o = 5$) be the numbers of opposite pairs of types $(S_{\mathrm{flag}}, \mathrm{Out})$, $(S_{\mathrm{mid}}, \mathrm{Out})$, and $(\mathrm{Out}, \mathrm{Out})$, respectively. Because no two $S_{\mathrm{flag}}$ facets are opposite, all $\binom{m_f}{2}$ pairs of distinct $S_{\mathrm{flag}}$ facets intersect in a unique $Q_3$-subcube. The certificate supplies an integer vector $u_F \in \ZZ_{\ge 0}^{12}$ (at scale $D$) verifying all $5{,}209$ pairwise envelopes $2 Q_t^{(3)\mathrm{int}}[a, b] \le u_F[c_a] + u_F[c_b]$, which transfers directly to $\overline{Q}_t^{(3)}$ by $\Stab(\tau_t)$-invariance of class IDs. By \texttt{pairwise\_envelope\_reduction\_q5}, summing $\frac{1}{40}\cdot\frac{u_F(F_i) + u_F(F_j)}{2} = \frac{u_F(F_i) + u_F(F_j)}{80}$ over all $\binom{m_f}{2}$ pairs adds $\frac{1}{10} \cdot \frac{m_f - 1}{8} u_F(F_i)$ to each $S_{\mathrm{flag}}$ facet. Defining the per-popcount maxima
+\item \emph{Case 1 ($G_5$ has an opposite pair of $Q_4$-facets both in $S_{\mathrm{enum}}$):} By Lemma~\ref{lem:case1-surj} and strict $\Aut(Q_5)$-invariance of $\Psi$, it suffices to evaluate $\Psi$ on all canonical $\Stab(c_0)$-orbit representatives $(c_0, c_1') \neq (65{,}535, 65{,}535)$ with $c_0 \in S_{\mathrm{enum}}$ and $\mathrm{cid}(c_0) \le \mathrm{cid}(c_1') \in S_{\mathrm{enum}}$. Exact integer evaluation over all $498{,}762$ representatives (covering all $1{,}815{,}486$ valid ordered pairs with $0$ omitted) certifies $\max_{\text{Case 1}} \Psi(G_5) = 706{,}204{,}527{,}360 / (768 \times 10^9) = \lambda_0$.
+\item \emph{Case 2 (no opposite pair of $Q_4$-facets lies in $S_{\mathrm{enum}}$):} Every one of the $5$ opposite pairs contains at least one facet in $\mathrm{Out} \subseteq \{|c| \in \{3, \dots, 9\}\}$, so Lemma~\ref{lem:hamming} forces $V = |G_5| \le 22$. Let $m_f, m_e, m_o$ ($m_f + m_e + m_o = 5$) be the numbers of opposite pairs of types $(S_{\mathrm{flag}}, \mathrm{Out})$, $(S_{\mathrm{mid}}, \mathrm{Out})$, and $(\mathrm{Out}, \mathrm{Out})$, respectively. Because no two $S_{\mathrm{flag}}$ facets are opposite, all $\binom{m_f}{2}$ pairs of distinct $S_{\mathrm{flag}}$ facets intersect in a unique $Q_3$-subcube. The certificate supplies an integer vector $u_F^{\mathrm{int}} \in \ZZ_{\ge 0}^{12}$ (Table~\ref{tab:case2-data}, at scale $D$) verifying all $\sum_{t \in \{15,18,19,20,21\}} \binom{|W_t|+1}{2} = 5{,}209$ pairwise envelopes $2 Q_t^{(3)\mathrm{int}}[a, b] \le u_F^{\mathrm{int}}[c_a] + u_F^{\mathrm{int}}[c_b]$, which transfers directly to $\overline{Q}_t^{(3)}$ because $\Stab(\tau_t)$ preserves the $Q_4$-class IDs $(c_a, c_b)$. By \texttt{pairwise\_envelope\_reduction\_q5}, summing $\frac{1}{40}\cdot\frac{u_F(F_i) + u_F(F_j)}{2} = \frac{u_F(F_i) + u_F(F_j)}{80}$ over all $\binom{m_f}{2}$ pairs adds $\frac{1}{10} \cdot \frac{m_f - 1}{8} u_F(F_i)$ to each $S_{\mathrm{flag}}$ facet. Defining the per-popcount maxima
 \begin{align*}
 M_{\mathrm{out}}(p) &:= \max_{c \in \mathrm{Out},\, |c|=p} B_4(c), \qquad
 M_{\mathrm{mid}}(p) := \max_{c \in S_{\mathrm{mid}},\, |c|=p} B_4(c), \\
@@ -228,22 +279,94 @@ and letting $p_1 \le \dots \le p_{m_f}$ ($p_a \in \{13, 14, 15, 16\}$) be the so
 \[
 \Psi(G_5) \;\le\; \frac{1}{10}\!\left(\sum_{a=1}^{m_f}\bigl(M_{\mathrm{flag}}(m_f, p_a) + M_{\mathrm{out}}(V - p_a)\bigr) + m_e P_{\mathrm{mid}}(V) + m_o P_{\mathrm{oo}}(V)\right).
 \]
-Exact evaluation across all $172$ valid configurations (verified both in Python and inside Lean~4 by \texttt{case2\_all\_172\_configs\_verified}) yields a strict maximum of $706{,}199{,}175{,}320 / (768 \times 10^9) = 0.9195301762 < \lambda_0$, attained at $V = 22$, $(m_f, m_e, m_o) = (5, 0, 0)$, $(p_1, \dots, p_5) = (13, 13, 13, 13, 13)$.
+Exact evaluation across all $172$ valid configurations (verified both in Python and inside Lean~4 by \texttt{case2\_all\_172\_configs\_verified}, and hand-checkable from Table~\ref{tab:case2-data}) yields a strict maximum of
+\begin{align*}
+5 \cdot \bigl(M_{\mathrm{flag}}(5, 13) + M_{\mathrm{out}}(9)\bigr) &\;=\; \frac{5 \cdot (86{,}712{,}224{,}552 + 54{,}527{,}610{,}512)}{768 \times 10^9} \\
+&\;=\; \frac{706{,}199{,}175{,}320}{768 \times 10^9} \;<\; \lambda_0,
+\end{align*}
+attained at $V = 22$, $(m_f, m_e, m_o) = (5, 0, 0)$, $(p_1, \dots, p_5) = (13, 13, 13, 13, 13)$.
 \end{itemize}
 Combining Parts~(A) and~(B) proves~\eqref{eq:finite-n}. Corollary~\ref{cor:finite} follows from monotonicity of the finite-$n$ lower bound (\texttt{finiteGamma5LB\_monotone}) and exact rational arithmetic in Lean~4.
 \end{proof}
 
 \section{Dual Zero-Float Verification and Lean~4.31.0 Formalization}\label{sec:verify}
 
-All scripts, Lean~4 proofs, and the $38{,}803$-byte JSON certificate (\texttt{\seqsplit{certs/cert\_q5\_vertex\_q5.json}}, SHA-256 \texttt{\seqsplit{ac3e345365df910bf18b94c36e178534e604a2c9c2342a2e87c33bbb55385966}}) are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/hypercube-vertex-q5-q5}.
+All scripts, Lean~4 proofs, and the $38{,}803$-byte JSON certificate (\texttt{\seqsplit{certs/cert\_q5\_vertex\_q5.json}}, SHA-256 \texttt{\seqsplit{ac3e345365df910bf18b94c36e178534e604a2c9c2342a2e87c33bbb55385966}}) are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/hypercube-vertex-q5-q5} (release tag \texttt{v1.0.0}, with automated Ubuntu GitHub Actions CI verifying both Python scripts and all Lean~4 proofs on every commit).
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
-\item \textbf{Primary verifier (\texttt{verify/verify\_zero\_float.py}, $9.2$\,s):} Self-AST-audited ($0$ float literals, $0$ true divisions, $0$ non-stdlib imports). Reconstructs all $402$ $Q_4$ classes, verifies all $11$ $Q_4$ Gram blocks and $5$ $Q_3 \to Q_4$ Gram blocks, diagonal maxima $(K_{02}, K_{12}, K_{23}, K_{34})$, all $5{,}209$ exact integer pairwise envelopes, the Hamming-ball inequality ($34 < 35$), all $172$ Case-2 multiset configs, and all $498{,}762$ Case-1 $Q_5$ orbit representatives in pure arbitrary-precision integers.
-\item \textbf{Independent cross-checker (\texttt{\seqsplit{verify/verify\_cross\_and\_invariance.py}}, $6.3$\,s):} Independently AST-audited ($0$ violations). Verifies Burnside's lemma ($154{,}368 / 384 = 402$), $50/50$ random $\Aut(Q_4)$ invariance on every individual $Q_4$ block ($11/11$) and $B_4$, $50/50$ random $\Aut(Q_5)$ invariance on $\Psi$, non-circular brute-force orbit completeness ($498{,}762$ reps covering all $1{,}815{,}486$ valid pairs, $0$ omitted), and $200/200$ random dense Case-2 $Q_5$-free colorings (confirming $V \le 22$, Zero-Covering, and $\Psi \le \lambda_0$).
-\item \textbf{Lean~4.31.0 formalization (\texttt{HypercubeVertexQ5/}, $22$ theorems):} Zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, strictly standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). \texttt{Basic.lean} proves \texttt{\seqsplit{gram\_psd}}, \texttt{\seqsplit{gram\_abs\_entry\_le\_diag\_max}}, \texttt{\seqsplit{avg\_le\_of\_pointwise}}, \texttt{\seqsplit{offdiag\_one\_step\_lower}}, \texttt{\seqsplit{opposite\_pair\_vertex\_sum}}, \texttt{\seqsplit{hamming\_ball\_cap\_q5}}, \texttt{\seqsplit{zero\_covering\_q5}}, and \texttt{\seqsplit{pairwise\_envelope\_reduction\_q5}}; \texttt{Certificates.lean} proves \texttt{\seqsplit{case2\_all\_172\_configs\_verified}} (all $172$ Case-2 multiset inequalities directly inside Lean!), \texttt{\seqsplit{headline\_asymptotic\_bounds}}, \texttt{\seqsplit{finiteGamma5LB\_monotone}}, and all $6$ threshold theorems of Corollary~\ref{cor:finite}.
+\item \textbf{Primary verifier (\texttt{verify/verify\_zero\_float.py}, $10.6$\,s local):} Self-AST-audited ($0$ float literals, $0$ true divisions, $0$ non-stdlib imports). Reconstructs all $402$ $Q_4$ classes and $22$ $Q_3$ classes, verifies all $11$ $Q_4$ Gram blocks and $5$ $Q_3 \to Q_4$ Gram blocks, diagonal maxima $(K_{02}, K_{12}, K_{23}, K_{34})$, all $5{,}209$ exact integer pairwise envelopes, the Hamming-ball inequality ($34 < 35$), all $172$ Case-2 multiset configs, and all $498{,}762$ Case-1 $Q_5$ orbit representatives in pure arbitrary-precision integers.
+\item \textbf{Independent cross-checker (\texttt{\seqsplit{verify/verify\_cross\_and\_invariance.py}}, $5.4$\,s local):} Independently AST-audited ($0$ violations). Verifies Burnside's lemma on both $Q_3$ ($1{,}056 / 48 = 22$ classes) and $Q_4$ ($154{,}368 / 384 = 402$ classes), empirically cross-checks $50/50$ random $\Aut(Q_4)$ invariance on every individual $Q_4$ block ($11/11$) and $B_4$ (complementing Proposition~\ref{prop:aut4}), $50/50$ random $\Aut(Q_5)$ invariance on $\Psi$, non-circular brute-force orbit completeness ($498{,}762$ reps covering all $1{,}815{,}486$ valid pairs, $0$ omitted), and $200/200$ random dense Case-2 $Q_5$-free colorings (confirming $V \le 22$, Zero-Covering, and $\Psi \le \lambda_0$).
+\item \textbf{Lean~4.31.0 formalization (\texttt{HypercubeVertexQ5/}, $22$ theorems, CI \texttt{1m40s}):} Zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero compiler warnings, strictly standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). \texttt{Basic.lean} proves \texttt{\seqsplit{gram\_psd}}, \texttt{\seqsplit{gram\_abs\_entry\_le\_diag\_max}}, \texttt{\seqsplit{avg\_le\_of\_pointwise}}, \texttt{\seqsplit{offdiag\_one\_step\_lower}}, \texttt{\seqsplit{opposite\_pair\_vertex\_sum}}, \texttt{\seqsplit{hamming\_ball\_cap\_q5}}, \texttt{\seqsplit{zero\_covering\_q5}}, and \texttt{\seqsplit{pairwise\_envelope\_reduction\_q5}}; \texttt{Certificates.lean} proves \texttt{\seqsplit{case2\_all\_172\_configs\_verified}} (all $172$ Case-2 multiset inequalities directly inside Lean's kernel via \texttt{decide +kernel}), \texttt{\seqsplit{headline\_asymptotic\_bounds}}, \texttt{\seqsplit{finiteGamma5LB\_monotone}}, and all $6$ threshold theorems of Corollary~\ref{cor:finite}.
 \end{enumerate}
 
-\noindent\emph{Explicit trust boundary:} Lean~4 formally verifies all abstract algebraic, Hamming-ball ($V \le 22$), opposite-pair partition, Zero-Covering, pairwise-envelope, Case-2 ($172$ multiset configs), monotonicity, and finite-$n$ threshold theorems. The $(0,2)$ overlapping-pair count, Case-1 surjectivity, and $\Aut(Q_4)/\Aut(Q_5)$-invariance arguments are proved on paper, while the exhaustive integer checks over the $498{,}762$ Case-1 representatives, $5{,}209$ pairwise envelopes, $402$ class potentials, and diagonal constants are certified outside the Lean kernel by the two AST-audited zero-float pure-stdlib Python scripts.
+\noindent\emph{Explicit trust boundary:} Lean~4 formally verifies all abstract algebraic, Hamming-ball ($V \le 22$), opposite-pair partition, Zero-Covering, pairwise-envelope, Case-2 ($172$ multiset configs from Table~\ref{tab:case2-data}), monotonicity, and finite-$n$ threshold theorems. Proposition~\ref{prop:aut4}, Lemma~\ref{lem:case1-surj}, and Part~(A) are proved analytically on paper, while the exhaustive integer checks over the $498{,}762$ Case-1 representatives, $5{,}209$ pairwise envelopes, $402$ class potentials $B_4(c)$, and diagonal constants are certified outside the Lean kernel by the two AST-audited zero-float pure-stdlib Python scripts (reproducible via \texttt{python verify/verify\_zero\_float.py} and \texttt{python verify/verify\_cross\_and\_invariance.py} on any standard Python~3 installation).
+
+\section{Certificate Audit Digest and Intermediate Tables}\label{sec:audit}
+
+To make the certificate structure and Case-2 verification directly auditable from the manuscript alone, Tables~\ref{tab:blocks} and~\ref{tab:case2-data} list the complete inventory of all $16$ PSD Gram blocks, all $12$ $S_{\mathrm{flag}}$ classes with their pairwise envelope weights $u_F^{\mathrm{int}}$, and every exact per-popcount maximum used in \texttt{case2\_all\_172\_configs\_verified}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Complete inventory of all $11$ $Q_4$ blocks and $5$ active $Q_3 \to Q_4$ blocks in \texttt{certs/cert\_q5\_vertex\_q5.json} ($D = 10^8$). Diagonal maxima confirm $(K_{02}, K_{12}, K_{23}, K_{34}) \cdot D = (211{,}004{,}882,\; 1{,}684{,}804,\; 1{,}376{,}579{,}005,\; 72{,}634{,}586)$, and $\sum \binom{n_f+1}{2} = 3\cdot 45 + 703 + 4{,}371 = 5{,}209$ pairwise envelopes.}
+\label{tab:blocks}
+\begin{tabular}{@{}llllrr|llllrrr@{}}
+\toprule
+\multicolumn{6}{c|}{$Q_4$-Level Blocks ($|\Theta_{s,m}| = 384$, $L_4 = 768$)} & \multicolumn{7}{c}{Active $Q_3 \to Q_4$ Blocks ($L_5 = 7{,}680$)} \\
+Fam. & Mask $t$ & Rank & $n_f$ & $\max \operatorname{diag} \cdot D$ & Family $K$ & $Q_3$ ID & Rep & Pop & $|\Stab|$ & Rank & $n_f$ & $\max \operatorname{diag} \cdot D$ \\
+\midrule
+$(0,2)$ & \texttt{0x0} & 7 & 8 & $88{,}953{,}694$ & & $t=15$ & \texttt{0x3F} & 6 & 4 & 9 & 9 & $12{,}738{,}227$ \\
+$(0,2)$ & \texttt{0x1} & 6 & 8 & $\mathbf{211{,}004{,}882}$ & $K_{02}$ & $t=18$ & \texttt{0x6F} & 6 & 4 & 8 & 9 & $52{,}339{,}783$ \\
+$(1,2)$ & \texttt{0x0} & 4 & 4 & $\mathbf{1{,}684{,}804}$ & $K_{12}$ & $t=19$ & \texttt{0x7E} & 6 & 12 & 9 & 9 & $31{,}966{,}785$ \\
+$(1,2)$ & \texttt{0x1} & 3 & 4 & $626$ & & $t=20$ & \texttt{0x7F} & 7 & 6 & 35 & 37 & $\mathbf{72{,}634{,}586}$ \\
+$(1,2)$ & \texttt{0x3} & 3 & 4 & $289$ & & $t=21$ & \texttt{0xFF} & 8 & 48 & 88 & 93 & $50{,}151{,}791$ \\
+$(2,3)$ & \texttt{0x0} & 16 & 16 & $110{,}994{,}363$ & & \multicolumn{7}{l}{$\mathbf{K_{34} \cdot D = 72{,}634{,}586}$ (exact on raw $Q_t^{(3)}$, Eq.~\eqref{eq:k34})} \\
+$(2,3)$ & \texttt{0x1} & 16 & 16 & $1{,}039{,}621{,}406$ & & \multicolumn{7}{l}{Total active $Q_3 \to Q_4$ wing pairs: $5{,}209$} \\
+$(2,3)$ & \texttt{0x3} & 16 & 16 & $\mathbf{1{,}376{,}579{,}005}$ & $K_{23}$ & \multicolumn{7}{l}{Case-1 $\Stab(c_0)$ reps: $498{,}762$ ($1{,}815{,}486$ valid pairs)} \\
+$(2,3)$ & \texttt{0x6} & 14 & 16 & $172{,}508{,}978$ & & \multicolumn{7}{l}{Case-1 max ($L_5 D$): $\mathbf{706{,}204{,}527{,}360}$ ($= \lambda_0 L_5 D$)} \\
+$(2,3)$ & \texttt{0x7} & 15 & 16 & $803{,}727{,}317$ & & \multicolumn{7}{l}{Case-2 max ($L_5 D$): $\mathbf{706{,}199{,}175{,}320}$ ($172$ configs)} \\
+$(2,3)$ & \texttt{0xF} & 14 & 16 & $59{,}493{,}109$ & & \multicolumn{7}{l}{Margin $\lambda_0 - \max_{\text{C2}}$: $5{,}352{,}040 / (768 \times 10^9) > 0$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Exact certified integer tables for Case-2 audit: all $12$ $S_{\mathrm{flag}}$ classes with envelope weights $u_F^{\mathrm{int}}$ (scale $D = 10^8$, $\sum |\Orb| = 697$), and exact per-popcount maxima $M_{\mathrm{out}}(p)$, $M_{\mathrm{mid}}(p)$, $M_{\mathrm{flag}}(m_f, p)$ (over $L_4 D = 7.68 \times 10^{10}$).}
+\label{tab:case2-data}
+\begin{tabular}{@{}rrrrr|rrr@{}}
+\toprule
+\multicolumn{5}{c|}{$S_{\mathrm{flag}}$ Classes ($|c| \ge 13$, $12$ classes)} & \multicolumn{3}{c}{$M_{\mathrm{out}}(p)$ \& $M_{\mathrm{mid}}(p)$ (over $L_4 D$)} \\
+CID & Rep & Pop & $|\Orb|$ & $u_F^{\mathrm{int}}$ & $p$ & $M_{\mathrm{out}}(p)$ & $M_{\mathrm{mid}}(p)$ \\
+\midrule
+359 & \texttt{0x1FFF} & 13 & 96 & $33{,}723{,}265$ & 0 & --- & $39{,}253{,}172{,}736$ \\
+377 & \texttt{0x3DFF} & 13 & 192 & $33{,}978{,}785$ & 1 & --- & $28{,}913{,}280{,}144$ \\
+379 & \texttt{0x3FFD} & 13 & 64 & $31{,}278{,}569$ & 2 & --- & $29{,}330{,}574{,}048$ \\
+380 & \texttt{0x3FFF} & 14 & 32 & $35{,}672{,}011$ & 3 & $36{,}550{,}776{,}816$ & $32{,}731{,}917{,}040$ \\
+392 & \texttt{0x6BFF} & 13 & 64 & $32{,}910{,}521$ & 4 & $42{,}455{,}804{,}536$ & $57{,}887{,}721{,}088$ \\
+394 & \texttt{0x6FF7} & 13 & 48 & $29{,}873{,}667$ & 5 & $44{,}101{,}107{,}780$ & $66{,}077{,}682{,}064$ \\
+396 & \texttt{0x6FFB} & 13 & 96 & $52{,}343{,}419$ & 6 & $47{,}799{,}410{,}464$ & $86{,}709{,}197{,}472$ \\
+397 & \texttt{0x6FFF} & 14 & 48 & $51{,}967{,}894$ & 7 & $50{,}271{,}297{,}492$ & $82{,}799{,}384{,}028$ \\
+398 & \texttt{0x7EFF} & 14 & 32 & $72{,}634{,}586$ & 8 & $43{,}480{,}639{,}776$ & $82{,}928{,}945{,}888$ \\
+399 & \texttt{0x7FFE} & 14 & 8 & $26{,}814{,}094$ & 9 & $\mathbf{54{,}527{,}610{,}512}$ & $69{,}497{,}978{,}688$ \\
+400 & \texttt{0x7FFF} & 15 & 16 & $46{,}157{,}236$ & 10 & --- & $80{,}121{,}391{,}392$ \\
+401 & \texttt{0xFFFF} & 16 & 1 & $32{,}583{,}338$ & 11/12 & --- & $72{,}316{,}259{,}056$ / $79{,}802{,}515{,}392$ \\
+\bottomrule
+\end{tabular}\\[4pt]
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m_f$ & $M_{\mathrm{flag}}(m_f, 13)$ & $M_{\mathrm{flag}}(m_f, 14)$ & $M_{\mathrm{flag}}(m_f, 15)$ & $M_{\mathrm{flag}}(m_f, 16)$ \\
+\midrule
+1 & $73{,}650{,}662{,}864$ & $80{,}863{,}075{,}584$ & $68{,}722{,}556{,}832$ & $80{,}927{,}486{,}208$ \\
+2 & $76{,}518{,}534{,}896$ & $83{,}437{,}228{,}608$ & $73{,}153{,}651{,}488$ & $84{,}055{,}486{,}656$ \\
+3 & $79{,}386{,}406{,}928$ & $86{,}011{,}381{,}632$ & $77{,}584{,}746{,}144$ & $87{,}183{,}487{,}104$ \\
+4 & $82{,}254{,}278{,}960$ & $90{,}785{,}413{,}296$ & $82{,}015{,}840{,}800$ & $90{,}311{,}487{,}552$ \\
+5 & $\mathbf{86{,}712{,}224{,}552}$ & $97{,}758{,}333{,}552$ & $86{,}446{,}935{,}456$ & $93{,}439{,}488{,}000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Open Problems}
 
@@ -255,7 +378,7 @@ Theorem~\ref{thm:main} raises $\gamma_5$ to $[0.080462855, 1/6]$. Can lifting to
 Can reducing the diagonal constant $K_{23}$ via trace-regularized SDP objectives bring the threshold for beating the $n=12$ covering array upper bound $33/512$ on $\CAN(7, 12, 2)/2^{12}$ below $n = 200$, yielding improved explicit lower bounds for concrete finite binary covering array numbers $\CAN(n - 5, n, 2)$?
 \end{problem}
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{12}
 
 \bibitem{AlonKrechSzabo2007}
 N.~Alon, A.~Krech, and T.~Szab\'o,
@@ -286,6 +409,11 @@ Bull.\ London Math.\ Soc.\ (2024), arXiv:2401.16289.
 D.~Ellis, M.-R.~Ivan, and I.~Leader,
 \emph{Tur\'an densities for small hypercubes},
 SIAM J.\ Discrete Math.\ \textbf{39} (2025), no.~2, 1363--1371, arXiv:2411.09445.
+
+\bibitem{JohnsonTalbot2010}
+J.~R.~Johnson and J.~Talbot,
+\emph{Vertex Tur\'an problems in the hypercube},
+J.\ Combin.\ Theory Ser.\ A \textbf{117} (2010), no.~4, 463--469.
 
 \bibitem{Katona1973}
 G.~O.~H.~Katona,
